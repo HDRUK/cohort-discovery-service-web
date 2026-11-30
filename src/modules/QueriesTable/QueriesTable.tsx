@@ -37,14 +37,8 @@ import { QUERY_KEYS } from "@/config/tags";
 import { receivedAt, setQueryDataIfNewer } from "@/utils/queryCache";
 import { DEFAULT_QUERIES_PER_PAGE } from "@/config/defaults";
 
-// cycled through by row and column position, so bars look like varied text
-// but the server and browser always pick the same width for each cell
 const SKELETON_BAR_WIDTHS = ["70%", "45%", "85%", "55%", "65%", "40%", "80%"];
-const SKELETON_ROW_STEP = 3;
 
-// stands in for SquareCheckbox: its 18px square (radius 6) sits 12px inside
-// the 42px checkbox box, so the placeholder row is as tall as a loaded row.
-// Like the checkbox, it must not shrink to fit the narrow grid cell.
 const CHECKBOX_SKELETON_PROPS: SkeletonProps = {
   variant: "rounded",
   width: 18,
@@ -218,20 +212,14 @@ const QueriesTable = ({
   };
 
   const table = usePaginatedTable<Query>({
-    // grid sizes each column from its `size`, not its content, so the
-    // streaming skeleton and the loaded rows share the same column widths
     layoutMode: "grid",
-    // MRT renders skeleton bars at 100px on the server, then re-sizes them
-    // randomly after hydration, so they visibly jump. Pick the width from
-    // the cell's position instead, which gives the same result on both.
     muiSkeletonProps: ({ row, column }) =>
-      // id of the checkbox column added by useTable
       column.id === "custom-row-select"
         ? CHECKBOX_SKELETON_PROPS
         : {
             width:
               SKELETON_BAR_WIDTHS[
-                (row.index * SKELETON_ROW_STEP + column.getIndex()) %
+                (row.index * 3 + column.getIndex()) %
                   SKELETON_BAR_WIDTHS.length
               ],
           },
