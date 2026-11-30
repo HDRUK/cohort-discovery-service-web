@@ -9,10 +9,11 @@ import {
   MRT_RowSelectionState,
   type MRT_ColumnDef,
 } from "material-react-table";
-import { Grid, Paper, Typography } from "@mui/material";
+import { Grid, Paper, SkeletonProps, Typography } from "@mui/material";
 import LaunchIcon from "@mui/icons-material/Launch";
 import dayjs from "dayjs";
 import { usePaginatedTable } from "@/hooks/usePaginatedTable";
+import { SELECT_COLUMN_ID } from "@/hooks/useTable";
 import { formatNumber, trueKeys } from "@/utils/numbers";
 import { getDatetime } from "@/utils/date";
 import Link from "next/link";
@@ -36,6 +37,21 @@ import { useNotify } from "@/providers/NotifyProvider";
 import { QUERY_KEYS } from "@/config/tags";
 import { receivedAt, setQueryDataIfNewer } from "@/utils/queryCache";
 import { DEFAULT_QUERIES_PER_PAGE } from "@/config/defaults";
+
+// cycled through by row and column position, so bars look like varied text
+// but the server and browser always pick the same width for each cell
+const SKELETON_BAR_WIDTHS = ["70%", "45%", "85%", "55%", "65%", "40%", "80%"];
+const SKELETON_ROW_STEP = 3;
+
+// stands in for SquareCheckbox: its 18px square (radius 6) sits 12px inside
+// the 42px checkbox box, so the placeholder row is as tall as a loaded row.
+// Like the checkbox, it must not shrink to fit the narrow grid cell.
+const CHECKBOX_SKELETON_PROPS: SkeletonProps = {
+  variant: "rounded",
+  width: 18,
+  height: 18,
+  sx: { m: 1.5, borderRadius: 0.75, flexShrink: 0 },
+};
 
 interface QueriesTableProps {
   initialData?: Paginated<Query>;
@@ -130,6 +146,7 @@ const QueriesTable = ({
     {
       accessorFn: (row) => getQueryName(row),
       header: "Query Name",
+      size: 300,
       minSize: 100,
       maxSize: 300,
       Cell: ({ cell }) => cell.getValue<string>(),
@@ -137,23 +154,26 @@ const QueriesTable = ({
     {
       accessorKey: "created_at",
       header: "Started(UTC)",
+      size: 190,
       minSize: 80,
-      maxSize: 80,
+      maxSize: 190,
       Cell: ({ cell }) => getDatetime(cell.getValue<string>()),
     },
     {
       id: "status",
       accessorFn: (row) => getQueryStatus(row),
       header: "Status",
+      size: 160,
       minSize: 50,
-      maxSize: 80,
+      maxSize: 160,
       Cell: ({ cell }) => cell.getValue<string>().toString(),
     },
     {
       id: "total",
       header: "Total",
+      size: 140,
       minSize: 50,
-      maxSize: 80,
+      maxSize: 140,
       Cell: ({ cell }) => formatNumber(cell.getValue<number>()),
       accessorFn: (row) => {
         const tasks = row.tasks || [];
@@ -199,6 +219,22 @@ const QueriesTable = ({
   };
 
   const table = usePaginatedTable<Query>({
+    // grid sizes each column from its `size`, not its content, so the
+    // streaming skeleton and the loaded rows share the same column widths
+    layoutMode: "grid",
+    // MRT renders skeleton bars at 100px on the server, then re-sizes them
+    // randomly after hydration, so they visibly jump. Pick the width from
+    // the cell's position instead, which gives the same result on both.
+    muiSkeletonProps: ({ row, column }) =>
+      column.id === SELECT_COLUMN_ID
+        ? CHECKBOX_SKELETON_PROPS
+        : {
+            width:
+              SKELETON_BAR_WIDTHS[
+                (row.index * SKELETON_ROW_STEP + column.getIndex()) %
+                  SKELETON_BAR_WIDTHS.length
+              ],
+          },
     columns,
     data: isLoading || showSkeletonRefresh ? undefined : queries?.data,
     enableSorting: false,

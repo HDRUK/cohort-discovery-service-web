@@ -10,6 +10,7 @@ import SquareCheckbox from "@/components/SquareCheckbox";
 import { Tooltip } from "@mui/material";
 
 const SELECT_COL_SIZE = 60;
+export const SELECT_COLUMN_ID = "custom-row-select";
 
 export const useTable = <TData extends MRT_RowData>({
   columns,
@@ -23,7 +24,7 @@ export const useTable = <TData extends MRT_RowData>({
       ...(enableRowSelection
         ? [
             {
-              id: "custom-row-select",
+              id: SELECT_COLUMN_ID,
               header: "select",
               enableSorting: false,
               Header: ({ table }) => (
@@ -86,7 +87,7 @@ export const useTable = <TData extends MRT_RowData>({
         ...(column.id === "mrt-row-select" && {
           display: "none",
         }),
-        ...(column.id === "custom-row-select" && {
+        ...(column.id === SELECT_COLUMN_ID && {
           width: SELECT_COL_SIZE,
           minWidth: SELECT_COL_SIZE,
           maxWidth: SELECT_COL_SIZE,
@@ -163,7 +164,7 @@ export const useTable = <TData extends MRT_RowData>({
         ...(column.id === "mrt-row-select" && {
           display: "none",
         }),
-        ...(column.id === "custom-row-select" && {
+        ...(column.id === SELECT_COLUMN_ID && {
           width: SELECT_COL_SIZE,
           minWidth: SELECT_COL_SIZE,
           maxWidth: SELECT_COL_SIZE,
