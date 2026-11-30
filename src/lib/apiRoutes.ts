@@ -50,6 +50,8 @@ export const API_ROUTES = {
   networks: `${API_URL}/custodian_networks`,
   network: (id: number | string) =>
     `${API_URL}/custodian_networks/${segment(id)}`,
+  networkCustodians: (id: number | string) =>
+    `${API_URL}/custodian_networks/${segment(id)}/custodians`,
   getMe: `${API_URL}/user`,
   signIn: `${API_AUTH_URL}/login`,
   authMethods: `${API_AUTH_URL}/methods`,
@@ -100,6 +102,10 @@ export const API_ROUTES = {
   users: `${API_URL}/users`,
   user: (id: number) => `${API_URL}/users/${segment(id)}`,
   featureFlags: `${API_URL}/features`,
+  featureOverrides: `${API_URL}/features/overrides`,
+  featureOverridesFor: (name: string) =>
+    `${API_URL}/features/${segment(name)}/overrides`,
+  accessPolicy: `${API_URL}/access_policy`,
   feature: (name: string) => `${API_URL}/features/${segment(name)}`,
   termDirectory: `${API_URL}/term-directory`,
   clicks: `${API_URL}/clicks`,

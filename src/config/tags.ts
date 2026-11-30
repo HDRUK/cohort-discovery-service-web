@@ -3,12 +3,14 @@ import type { QueryKey } from "@tanstack/react-query";
 type TimeRangeKey = { from: string; to: string };
 
 export const CACHE_TAGS = {
+  accessPolicy: "access-policy",
   collections: "collections",
   collectionHosts: "collection-hosts",
   conceptSets: "concept-sets",
   currentUser: "current-user",
   custodians: "custodians",
   features: "features",
+  networks: "networks",
   users: "users",
   workgroups: "workgroups",
 } as const;

@@ -211,12 +211,42 @@ async function handle(req, res) {
   // Feature flags
   // -------------------------------------------------------------------------
   if (method === "GET" && pathname === "/api/v1/features") {
-    return json(res, 200, fixture("features"));
+    const disabled = decodeAuthToken(req)?.user?.disabled_features ?? [];
+    const flags = fixture("features");
+    for (const name of disabled) flags.data[name] = false;
+    return json(res, 200, flags);
+  }
+
+  if (method === "GET" && pathname === "/api/v1/features/overrides") {
+    return json(res, 200, fixture("featureOverrides"));
+  }
+
+  if (
+    method === "PUT" &&
+    matchRoute("/api/v1/features/:name/overrides", pathname)
+  ) {
+    return ok(res, []);
   }
 
   if (method === "PUT" && matchRoute("/api/v1/features/:name", pathname)) {
     const body = await readBody(req);
     return ok(res, { name: pathname.split("/").pop(), ...body });
+  }
+
+  if (method === "GET" && pathname === "/api/v1/access_policy") {
+    const internal = {
+      mode: "internal",
+      authoritative: false,
+      editable: true,
+      restored_on_sync: [],
+    };
+    return ok(res, {
+      operation_mode: "standalone",
+      providers: {},
+      workgroups: internal,
+      roles: internal,
+      custodians: internal,
+    });
   }
 
   // -------------------------------------------------------------------------
@@ -383,6 +413,24 @@ async function handle(req, res) {
   if (method === "POST" && pathname === "/api/v1/custodian_networks") {
     const body = await readBody(req);
     return created(res, { id: 99, pid: "net-pid-new", enabled: true, custodians: [], ...body });
+  }
+
+  {
+    const params = matchRoute("/api/v1/custodian_networks/:id/custodians", pathname);
+    if (method === "GET" && params) {
+      const custodians = fixture("custodians").data;
+      return ok(res, {
+        data: custodians,
+        current_page: 1,
+        per_page: 25,
+        total: custodians.length,
+        from: 1,
+        to: custodians.length,
+        last_page: 1,
+        next_page_url: null,
+        prev_page_url: null,
+      });
+    }
   }
 
   {

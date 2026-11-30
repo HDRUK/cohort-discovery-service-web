@@ -1,4 +1,5 @@
 import { DomainTab } from "@/config/domainFilters";
+import { MembershipSources } from "./accessPolicy";
 import { QueryContext } from "./context";
 import { Role, RoleName } from "./roles";
 import { RuleGroupType } from "./rules";
@@ -23,6 +24,10 @@ export interface ApiSearchParams {
 export interface CollectionsSearchParams extends ApiSearchParams {
   workgroup_filter?: number; // workgroup-id
   collection_filter?: string; // collection status
+}
+
+export interface NetworkCustodiansSearchParams extends ApiSearchParams {
+  network_filter?: string;
 }
 
 export interface CollectionHostsSearchParams extends ApiSearchParams {
@@ -154,6 +159,8 @@ export interface ModelState {
 export interface ResultFile extends WithTimestamps {
   id: number;
   status: string;
+  file_name?: string;
+  error?: string | null;
   file_description: string;
   rows_processed: number;
   task: Task;
@@ -339,15 +346,19 @@ export interface CollectionDetails extends WithTimestamps {
   nconcepts: number;
   demographics: Distribution[];
   result_files: ResultFile[];
+  latest_successful_concept_result_file?: ResultFile | null;
 }
 
 export interface Network extends WithTimestamps {
+  id: number;
   name: string;
   url: string | null;
   pid: string;
   enabled: boolean;
   custodians: Custodian[];
 }
+
+export type NetworkSummary = Omit<Network, "custodians">;
 
 export interface Result extends WithTimestamps {
   id: number;
@@ -530,6 +541,7 @@ export interface User extends WithTimestamps {
   workgroups?: Workgroup[];
   identities?: UserIdentity[];
   query_quota: QueryQuota;
+  membership_sources?: MembershipSources;
 }
 
 export interface ExternalCustodian {
@@ -558,19 +570,13 @@ export type ClientTokenUser = Pick<
   "sso_provider" | "orcid" | "is_admin" | "cohort_admin_teams"
 >;
 
-export interface Network {
-  name: string;
-  pid: string;
-  id: number;
-}
-
 export interface Custodian extends WithTimestamps {
   id: number;
   pid: string;
   name: string;
   external_custodian_id: number | string;
   external_custodian_name: string;
-  network?: Network;
+  network?: NetworkSummary;
 }
 
 export interface CombinedUser extends User {
@@ -695,7 +701,6 @@ export interface AddCollectionsToWorkgroupPost {
 }
 
 export interface AddUsersToWorkgroupPost {
-  ids: number[];
   workgroup_id: number;
 }
 
