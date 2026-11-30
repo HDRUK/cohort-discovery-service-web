@@ -66,39 +66,21 @@ describe("QueriesTable", () => {
   });
 
   // The history page shows <QueriesTable /> (skeleton rows) while it streams,
-  // then swaps in the loaded table. If cell content decides column widths,
-  // the columns jump sideways at that swap. Each column's width must come
-  // from its own size, so skeleton and loaded rows line up.
+  // then swaps in the loaded table. The browser sizes columns partly from
+  // their content, so a fixed-width placeholder bar (MRT's default) makes the
+  // columns jump sideways at that swap. Bars sized relative to their column
+  // fill the width the column already has instead.
   describe("column widths", () => {
-    const firstRowCellFlex = (container: HTMLElement) =>
-      Array.from(container.querySelectorAll("tbody tr:first-child td"))
-        .filter((td) => getComputedStyle(td).display !== "none")
-        .map((td) => getComputedStyle(td).flex);
-
-    const renderSkeleton = () => {
+    it("sizes text placeholder bars relative to their column, so they can't change its width", () => {
       const container = renderQueriesTable(inFreshStore({}));
-      expect(container.querySelector("tbody .MuiSkeleton-root")).not.toBeNull();
-      return container;
-    };
-
-    it("sizes skeleton cells from each column's size, not their content", () => {
-      const skeletonFlex = firstRowCellFlex(renderSkeleton());
-
-      // the first cell is the fixed-width checkbox column (grow: false)
-      const [, ...dataColumns] = skeletonFlex;
-      expect(dataColumns.length).toBeGreaterThan(0);
-      dataColumns.forEach((flex) =>
-        expect(flex).toMatch(/^var\(--col-.+-size\) 0 auto$/),
-      );
-    });
-
-    it("gives loaded rows the same column sizing as the skeleton rows", () => {
-      const skeletonFlex = firstRowCellFlex(renderSkeleton());
-      const loadedFlex = firstRowCellFlex(
-        renderQueriesTable(inFreshStore({ initialData: { data: [getMockQuery()] } })),
+      // per row: [0] MRT's hidden select column, [1] the checkbox column
+      const textBars = Array.from(container.querySelectorAll("tbody tr")).flatMap(
+        (tr) =>
+          Array.from(tr.querySelectorAll<HTMLElement>("td .MuiSkeleton-root")).slice(2),
       );
 
-      expect(loadedFlex).toEqual(skeletonFlex);
+      expect(textBars.length).toBeGreaterThan(0);
+      textBars.forEach((bar) => expect(bar.style.width).toMatch(/%$/));
     });
   });
 

@@ -43,7 +43,7 @@ const CHECKBOX_SKELETON_PROPS: SkeletonProps = {
   variant: "rounded",
   width: 18,
   height: 18,
-  sx: { m: 1.5, borderRadius: 0.75, flexShrink: 0 },
+  sx: { m: 1.5, borderRadius: 0.75 },
 };
 
 interface QueriesTableProps {
@@ -212,15 +212,13 @@ const QueriesTable = ({
   };
 
   const table = usePaginatedTable<Query>({
-    layoutMode: "grid",
     muiSkeletonProps: ({ row, column }) =>
       column.id === "custom-row-select"
         ? CHECKBOX_SKELETON_PROPS
         : {
             width:
               SKELETON_BAR_WIDTHS[
-                (row.index * 3 + column.getIndex()) %
-                  SKELETON_BAR_WIDTHS.length
+                (row.index * 3 + column.getIndex()) % SKELETON_BAR_WIDTHS.length
               ],
           },
     columns,
