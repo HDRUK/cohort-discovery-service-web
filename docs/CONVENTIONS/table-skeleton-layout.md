@@ -28,7 +28,7 @@ By default MRT renders each skeleton bar at 100px, then picks a random width in 
 
 `QueriesTable` passes `muiSkeletonProps` as a function that picks a width from a short list using the cell's row and column position. The bars still look like varied text, but the server and browser always agree. Don't use `Math.random()` here for the same reason.
 
-The checkbox column (`SELECT_COLUMN_ID` from `useTable`) gets a fixed 18×18 rounded square instead of a text bar. It sits in the same 42px box as `SquareCheckbox` (`m: 1.5` around it, `flexShrink: 0` so the narrow grid cell can't squash it). That box is the tallest thing in a loaded row, so this also gives skeleton rows the same height as loaded rows (75px).
+The checkbox column (`custom-row-select`, added by `useTable`) gets a fixed 18×18 rounded square instead of a text bar. It sits in the same 42px box as `SquareCheckbox` (`m: 1.5` around it, `flexShrink: 0` so the narrow grid cell can't squash it). That box is the tallest thing in a loaded row, so this also gives skeleton rows the same height as loaded rows (75px).
 
 ## Where it applies
 

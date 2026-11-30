@@ -13,7 +13,6 @@ import { Grid, Paper, SkeletonProps, Typography } from "@mui/material";
 import LaunchIcon from "@mui/icons-material/Launch";
 import dayjs from "dayjs";
 import { usePaginatedTable } from "@/hooks/usePaginatedTable";
-import { SELECT_COLUMN_ID } from "@/hooks/useTable";
 import { formatNumber, trueKeys } from "@/utils/numbers";
 import { getDatetime } from "@/utils/date";
 import Link from "next/link";
@@ -226,7 +225,8 @@ const QueriesTable = ({
     // randomly after hydration, so they visibly jump. Pick the width from
     // the cell's position instead, which gives the same result on both.
     muiSkeletonProps: ({ row, column }) =>
-      column.id === SELECT_COLUMN_ID
+      // id of the checkbox column added by useTable
+      column.id === "custom-row-select"
         ? CHECKBOX_SKELETON_PROPS
         : {
             width:
