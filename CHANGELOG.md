@@ -1,3 +1,22 @@
+## [1.14.0](https://github.com/HDRUK/cohort-discovery-service-web/compare/v1.13.0...v1.14.0) (2026-11-30)
+
+### ✨ Features
+
+* **DP-1204:** search and page the selected network's custodians (#639) ([1eac0af](https://github.com/HDRUK/cohort-discovery-service-web/commit/1eac0af8602cebe11844198b9f292fdde734c20c)), closes [DP-1204](undefinedDP-1204)
+* **DP-1252:** replace covid query example with dementia (#633) ([b5244df](https://github.com/HDRUK/cohort-discovery-service-web/commit/b5244df8057387f26f07dbfe7f64f621850bfd51)), closes [DP-1252](undefinedDP-1252)
+* **DP-1262:** show the sign-in sync policy in a configuration tab (#628) ([c5517bf](https://github.com/HDRUK/cohort-discovery-service-web/commit/c5517bf60b2736be2391078e103c06f8b0e4aa32)), closes [DP-1262](undefinedDP-1262)
+* **DP-1262:** stop workgroup edits for users an IdP manages (#629) ([809643d](https://github.com/HDRUK/cohort-discovery-service-web/commit/809643dcd5719be88445d52321cb2fbee33da832)), closes [DP-1262](undefinedDP-1262)
+* **DP-1277:** manage per-user and per-workgroup flag overrides (#632) ([bafb406](https://github.com/HDRUK/cohort-discovery-service-web/commit/bafb406350a0864284a7f1b86cef6b8520fce164)), closes [DP-1277](undefinedDP-1277)
+* **DP-992:** add onboarding documentation tab to help page (#645) ([2991e51](https://github.com/HDRUK/cohort-discovery-service-web/commit/2991e51ff1253d92322c7e4484b3791227921f41)), closes [DP-992](undefinedDP-992)
+
+### 🐛 Bug Fixes
+
+* **DP-1125:** don't show "no valid query" error for demographics-only searches (#635) ([cd5687e](https://github.com/HDRUK/cohort-discovery-service-web/commit/cd5687e11fef45ddac1b722460f1b88c95bcf6dc)), closes [DP-1125](undefinedDP-1125)
+* **DP-1220:** use SearchBox for Term search and upgrade @hdruk/ui to 1.11 (#631) ([535cefc](https://github.com/HDRUK/cohort-discovery-service-web/commit/535cefc80decef4438629a3911d7f793c0c4de18)), closes [DP-1220](undefinedDP-1220)
+* **DP-1222:** location map crash and missing LSOA boundaries on deployed environments (#627) ([f320bb0](https://github.com/HDRUK/cohort-discovery-service-web/commit/f320bb07553341245f971b069175eb629e1eb99a)), closes [DP-1222](undefinedDP-1222)
+* **DP-1284:** show which concept scan the collection details come from (#636) ([47b3a04](https://github.com/HDRUK/cohort-discovery-service-web/commit/47b3a04960ebae76077be63f1f09f433f470d82f)), closes [DP-1284](undefinedDP-1284)
+* **DP-1294:** give signed-in and signed-out pages separate root layouts (#637) ([bc96928](https://github.com/HDRUK/cohort-discovery-service-web/commit/bc9692808f244769bd3021f22f711977212d59d6)), closes [DP-1294](undefinedDP-1294)
+
 ## [1.13.0](https://github.com/HDRUK/cohort-discovery-service-web/compare/v1.12.0...v1.13.0) (2026-11-19)
 
 ### ✨ Features
