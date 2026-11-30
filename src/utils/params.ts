@@ -108,7 +108,7 @@ export const buildQueryHistoryParams = (
     page,
     per_page: clampPerPage(per_page),
     sort,
-    ...(search_term ? { ["name[]"]: search_term } : {}),
+    ...(search_term ? { search_term } : {}),
   });
 };
 
