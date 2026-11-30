@@ -6,8 +6,6 @@ import DocumentationMdx from "./documentation.mdx";
 
 const components = {
   ...baseComponents,
-  // Same style as the section titles in the Overview tab (ActionMenuSection
-  // renders them as `overline` by default).
   h2: (props: TypographyProps) => (
     <Typography
       variant="overline"
@@ -18,7 +16,6 @@ const components = {
         mb: 1,
         pb: 1,
         borderBottom: 1,
-        // ActionMenuSection's line takes the accordion's text colour.
         borderColor: "text.primary",
         "&:first-of-type": { mt: 0 },
       }}
