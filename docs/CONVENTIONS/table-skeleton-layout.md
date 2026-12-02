@@ -4,11 +4,11 @@ Tables built with `useTable` (and so `usePaginatedTable`) show MRT skeleton rows
 
 ## Placeholder bar widths (handled by `useTable`)
 
-By default MRT renders each skeleton bar at 100px, then gives it a new random width in a `useEffect` whenever the bar is created. That effect never runs on a server-rendered fallback, and bars are created again each time a table reloads (a search, a page change), so the widths change between loads.
+By default MRT gives each skeleton bar a new random width whenever the bar is created. Bars are created again while a table loads and each time it reloads (a search, a page change), so the widths keep changing.
 
-`useTable` sets a default `muiSkeletonProps` that picks each bar's width from a short list of percentages, using the cell's row and column position. The bars still look like varied text, but they are the same on every render, on the server and in the browser. Percentages also mean a bar fills its column instead of changing the column's width. Don't use `Math.random()` here.
+`useTable` sets a default `muiSkeletonProps` that picks each bar's width from a short list of percentages, using the cell's row and column position. The bars still look like varied text, but they are the same on every render. Percentages also mean a bar fills its column instead of changing the column's width. Don't use `Math.random()` here.
 
-The checkbox column `useTable` adds for row selection gets a fixed 18×18 rounded square instead of a text bar. It sits in the same 42px box as `SquareCheckbox` (`m: 1.5` around it), at the same spot as the real checkbox square, so rows with a checkbox are the same height while loading.
+The checkbox column `useTable` adds for row selection gets a fixed 18×18 rounded square instead of a text bar. It sits in the same 42px box as `SquareCheckbox` (`m: 1.5` around it), at the same spot as the real checkbox square, so rows with a checkbox are the same height while loading. It has `flexShrink: 0` because in `layoutMode: "grid"` tables (e.g. `CollectionsTable`) each cell is a flex container, and the narrow checkbox column would otherwise squash the square.
 
 A table can still pass its own `muiSkeletonProps` to replace the default entirely (including the checkbox placeholder).
 
@@ -31,7 +31,7 @@ The selector only matches while the table is loading, so loaded cells are unaffe
 
 ## Column widths
 
-The browser sizes table columns partly from their content. Give every column an explicit `size` (MRT passes it to each cell as a width) so skeleton and loaded rows get the same widths. Without one, every column defaults to 180. TanStack clamps `size` to `[minSize, maxSize]`, so a `maxSize` below `size` silently shrinks the column. Keep `maxSize >= size`.
+The browser sizes table columns partly from their content. Give every column an explicit `size` (MRT passes it to each cell as a width) so skeleton and loaded rows get the same widths. A cell's width acts as a minimum, so content wider than `size` still pushes the column wider when the data loads: pick a `size` wide enough for the column's usual content. Without one, every column defaults to 180. TanStack clamps `size` to `[minSize, maxSize]`, so a `maxSize` below `size` silently shrinks the column. Keep `maxSize >= size`.
 
 `layoutMode: "grid"` isn't needed for this. It makes each column's `size` a minimum width, so in a narrow pane the table scrolls sideways instead of squeezing the columns.
 
