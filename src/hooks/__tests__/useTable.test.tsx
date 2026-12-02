@@ -1,6 +1,5 @@
 import "@testing-library/jest-dom";
 import { render } from "@testing-library/react";
-import { renderToString } from "react-dom/server";
 import { MaterialReactTable, MRT_ColumnDef } from "material-react-table";
 import { useTable } from "../useTable";
 
@@ -37,31 +36,25 @@ const placeholdersInColumn = (container: HTMLElement, index: number) =>
     tr.querySelectorAll<HTMLElement>("td .MuiSkeleton-root").item(index),
   ).filter(Boolean);
 
-// read from the raw HTML: emotion's inline <style> tags inside the table
-// markup get moved by the HTML parser if the string is put into the DOM
-const serverPlaceholderWidths = (html: string) =>
+const placeholderWidths = (container: HTMLElement) =>
   Array.from(
-    html
-      .slice(html.indexOf("<tbody"))
-      .matchAll(/MuiSkeleton-root[^>]*style="width:([^;"]+)/g),
-    ([, width]) => width,
+    container.querySelectorAll<HTMLElement>("tbody .MuiSkeleton-root"),
+    (el) => el.style.width,
   );
 
 // MRT's default gives each placeholder bar a new random width whenever it is
 // created, so placeholders visibly jump when a table reloads. Every table
 // built with useTable should get stable widths instead.
 describe("useTable loading placeholders", () => {
-  it("gives the bars the same widths on the server and in the browser", () => {
-    const serverWidths = serverPlaceholderWidths(renderToString(<LoadingTable />));
-    const browserWidths = Array.from(
-      render(<LoadingTable />).container.querySelectorAll<HTMLElement>(
-        "tbody .MuiSkeleton-root",
-      ),
-      (el) => el.style.width,
-    );
+  // a reload (search, page change) creates the placeholders again
+  it("gives the bars the same widths every time the table loads", () => {
+    const first = render(<LoadingTable />);
+    const firstWidths = placeholderWidths(first.container);
+    first.unmount();
+    const secondWidths = placeholderWidths(render(<LoadingTable />).container);
 
-    expect(serverWidths.length).toBeGreaterThan(0);
-    expect(browserWidths).toEqual(serverWidths);
+    expect(firstWidths.length).toBeGreaterThan(0);
+    expect(secondWidths).toEqual(firstWidths);
   });
 
   // uniform bars read as a generic loader; varied widths look like text.
