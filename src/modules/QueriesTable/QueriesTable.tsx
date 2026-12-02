@@ -130,6 +130,7 @@ const QueriesTable = ({
     {
       accessorFn: (row) => getQueryName(row),
       header: "Query Name",
+      size: 300,
       minSize: 100,
       maxSize: 300,
       Cell: ({ cell }) => cell.getValue<string>(),
@@ -137,23 +138,26 @@ const QueriesTable = ({
     {
       accessorKey: "created_at",
       header: "Started(UTC)",
+      size: 190,
       minSize: 80,
-      maxSize: 80,
+      maxSize: 190,
       Cell: ({ cell }) => getDatetime(cell.getValue<string>()),
     },
     {
       id: "status",
       accessorFn: (row) => getQueryStatus(row),
       header: "Status",
+      size: 160,
       minSize: 50,
-      maxSize: 80,
+      maxSize: 160,
       Cell: ({ cell }) => cell.getValue<string>().toString(),
     },
     {
       id: "total",
       header: "Total",
+      size: 140,
       minSize: 50,
-      maxSize: 80,
+      maxSize: 140,
       Cell: ({ cell }) => formatNumber(cell.getValue<number>()),
       accessorFn: (row) => {
         const tasks = row.tasks || [];
