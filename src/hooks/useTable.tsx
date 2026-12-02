@@ -17,7 +17,7 @@ const CHECKBOX_SKELETON_PROPS: SkeletonProps = {
   variant: "rounded",
   width: 18,
   height: 18,
-  sx: { m: 1.5, borderRadius: 0.75 },
+  sx: { m: 1.5, borderRadius: 0.75, flexShrink: 0 },
 };
 
 export const useTable = <TData extends MRT_RowData>({
