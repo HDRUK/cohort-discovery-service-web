@@ -9,7 +9,7 @@ import {
   MRT_RowSelectionState,
   type MRT_ColumnDef,
 } from "material-react-table";
-import { Grid, Paper, SkeletonProps, Typography } from "@mui/material";
+import { Grid, Paper, Typography } from "@mui/material";
 import LaunchIcon from "@mui/icons-material/Launch";
 import dayjs from "dayjs";
 import { usePaginatedTable } from "@/hooks/usePaginatedTable";
@@ -36,15 +36,6 @@ import { useNotify } from "@/providers/NotifyProvider";
 import { QUERY_KEYS } from "@/config/tags";
 import { receivedAt, setQueryDataIfNewer } from "@/utils/queryCache";
 import { DEFAULT_QUERIES_PER_PAGE } from "@/config/defaults";
-
-const SKELETON_BAR_WIDTHS = ["70%", "45%", "85%", "55%", "65%", "40%", "80%"];
-
-const CHECKBOX_SKELETON_PROPS: SkeletonProps = {
-  variant: "rounded",
-  width: 18,
-  height: 18,
-  sx: { m: 1.5, borderRadius: 0.75 },
-};
 
 interface QueriesTableProps {
   initialData?: Paginated<Query>;
@@ -212,15 +203,6 @@ const QueriesTable = ({
   };
 
   const table = usePaginatedTable<Query>({
-    muiSkeletonProps: ({ row, column }) =>
-      column.id === "custom-row-select"
-        ? CHECKBOX_SKELETON_PROPS
-        : {
-            width:
-              SKELETON_BAR_WIDTHS[
-                (row.index * 3 + column.getIndex()) % SKELETON_BAR_WIDTHS.length
-              ],
-          },
     columns,
     data: isLoading || showSkeletonRefresh ? undefined : queries?.data,
     enableSorting: false,

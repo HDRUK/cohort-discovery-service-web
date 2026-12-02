@@ -34,6 +34,9 @@ const TermDirectory = ({ entries }: TermDirectoryProps) => {
           </Stack>
         ),
         size: 120,
+        muiTableBodyCellProps: {
+          sx: { "& .MuiSkeleton-root": { my: 0.625 } },
+        },
       },
       {
         id: "concept_name",

@@ -7,9 +7,18 @@ import {
 } from "material-react-table";
 import { useMemo } from "react";
 import SquareCheckbox from "@/components/SquareCheckbox";
-import { Tooltip } from "@mui/material";
+import { SkeletonProps, Tooltip } from "@mui/material";
 
 const SELECT_COL_SIZE = 60;
+
+const SKELETON_BAR_WIDTHS = ["70%", "45%", "85%", "55%", "65%", "40%", "80%"];
+
+const CHECKBOX_SKELETON_PROPS: SkeletonProps = {
+  variant: "rounded",
+  width: 18,
+  height: 18,
+  sx: { m: 1.5, borderRadius: 0.75 },
+};
 
 export const useTable = <TData extends MRT_RowData>({
   columns,
@@ -187,6 +196,16 @@ export const useTable = <TData extends MRT_RowData>({
         scrollbarGutter: "stable",
       },
     },
+    muiSkeletonProps: ({ row, column }) =>
+      column.id === "custom-row-select"
+        ? CHECKBOX_SKELETON_PROPS
+        : {
+            width:
+              SKELETON_BAR_WIDTHS[
+                (row.index * 3 + column.getIndex()) %
+                  SKELETON_BAR_WIDTHS.length
+              ],
+          },
     ...rest,
   });
 };

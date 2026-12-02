@@ -1,32 +1,44 @@
-# Table loading skeletons and column widths
+# Table loading skeletons
 
-## The problem
+Tables built with `useTable` (and so `usePaginatedTable`) show MRT skeleton rows while their data loads. These rules keep the skeleton rows lined up with the loaded rows, so nothing jumps when the data arrives.
 
-material-react-table's default `layoutMode` is `"semantic"`: a plain `<table>` with `table-layout: auto`, where the browser sizes columns partly from their content.
+## Placeholder bar widths (handled by `useTable`)
 
-When a table renders without data (`data` undefined, so `isLoading` is true), MRT fills every cell with a skeleton bar. By default each bar has a fixed pixel width, so the bars themselves help decide the column widths. When the real rows arrive, the browser re-divides the width based on the text, and the columns jump sideways.
+By default MRT renders each skeleton bar at 100px, then gives it a new random width in a `useEffect` whenever the bar is created. That effect never runs on a server-rendered fallback, and bars are created again each time a table reloads (a search, a page change), so the widths change between loads.
 
-## The convention
+`useTable` sets a default `muiSkeletonProps` that picks each bar's width from a short list of percentages, using the cell's row and column position. The bars still look like varied text, but they are the same on every render, on the server and in the browser. Percentages also mean a bar fills its column instead of changing the column's width. Don't use `Math.random()` here.
 
-A table that shows MRT skeleton rows before its data (for example a `<Suspense>` fallback that renders the same table component with no data) should:
+The checkbox column `useTable` adds for row selection gets a fixed 18×18 rounded square instead of a text bar. It sits in the same 42px box as `SquareCheckbox` (`m: 1.5` around it), at the same spot as the real checkbox square, so rows with a checkbox are the same height while loading.
 
-- **Give every column an explicit `size`.** MRT passes it to each cell as a width, and the browser keeps that width as long as the content fits. Without one, every column defaults to 180. TanStack clamps `size` to `[minSize, maxSize]`, so a `maxSize` below `size` silently shrinks the column. Keep `maxSize >= size`.
-- **Give the placeholder bars percentage widths** (through `muiSkeletonProps`), so they fill whatever width the column has instead of changing it.
+A table can still pass its own `muiSkeletonProps` to replace the default entirely (including the checkbox placeholder).
 
-With both, skeleton rows and loaded rows get the same column widths. Measured on Query History, columns moved 0px when the data loaded, including with long query names that wrap.
+## Columns with taller content
 
-`layoutMode: "grid"` also stops the jump, but it isn't needed. It makes each column's `size` a minimum width, so in a narrow pane the table scrolls sideways instead of squeezing the columns. The one case it handles that this approach doesn't is a single very long word with no spaces or hyphens, which the browser can't wrap and which can widen its column when it loads.
+A text bar's box is 20px tall. When a column's cells hold something taller (an icon button, a chip), loaded rows end up taller than skeleton rows. Give that column's placeholder matching vertical margin through the column's own `muiTableBodyCellProps` (MRT merges it with the table's cell props):
 
-## Placeholder bar widths
+```ts
+{
+  id: "concept_id",
+  header: "OMOP Concept ID",
+  Cell: ..., // the ID plus a small copy IconButton (30px tall)
+  muiTableBodyCellProps: {
+    sx: { "& .MuiSkeleton-root": { my: 0.625 } }, // 20px bar + 5px above and below = 30px
+  },
+}
+```
 
-By default MRT renders each skeleton bar at 100px, then picks a random width in a `useEffect`. That effect never runs on the server, so a server-rendered fallback and the browser can show different widths, and every visit looks different.
+The selector only matches while the table is loading, so loaded cells are unaffected.
 
-`QueriesTable` passes `muiSkeletonProps` as a function that picks a percentage width from a short list using the cell's row and column position. The bars still look like varied text, but the server and browser always agree. Don't use `Math.random()` here for the same reason.
+## Column widths
 
-The checkbox column (`custom-row-select`, added by `useTable`) gets a fixed 18×18 rounded square instead of a text bar. It sits in the same 42px box as `SquareCheckbox` (`m: 1.5` around it), at the same spot as the real checkbox square. That box is the tallest thing in a loaded row, so this also gives skeleton rows the same height as loaded rows (75px).
+The browser sizes table columns partly from their content. Give every column an explicit `size` (MRT passes it to each cell as a width) so skeleton and loaded rows get the same widths. Without one, every column defaults to 180. TanStack clamps `size` to `[minSize, maxSize]`, so a `maxSize` below `size` silently shrinks the column. Keep `maxSize >= size`.
+
+`layoutMode: "grid"` isn't needed for this. It makes each column's `size` a minimum width, so in a narrow pane the table scrolls sideways instead of squeezing the columns.
 
 ## Where it applies
 
-- `src/modules/QueriesTable/QueriesTable.tsx` (Query History): the page's Suspense fallback renders `<QueriesTable />` with no data, then the loaded table replaces it.
+- Every table built with `useTable` gets the stable bar widths and, with row selection, the checkbox placeholder.
+- `QueriesTable` (Query History) relies on column sizes for its widths.
+- `TermDirectory` gives the OMOP Concept ID column's placeholder extra margin for the copy button's height.
 
-The regression tests are in `src/modules/QueriesTable/QueriesTable.test.tsx` ("column widths" and "skeleton placeholders").
+Tests: `src/hooks/__tests__/useTable.test.tsx`. Column widths and the Term Directory row height have no unit tests, because jsdom has no layout engine and doesn't apply the cell's placeholder margin the way a browser does.
