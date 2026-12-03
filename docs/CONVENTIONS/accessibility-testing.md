@@ -35,7 +35,7 @@ Other accepted issues are on pages the check does not cover yet: nested buttons 
 Add a test to the page's spec. Wait for the page's real content first, so axe scans the loaded page rather than a loading state:
 
 ```ts
-it("has no new accessibility violations", () => {
+it("should have no detectable accessibility violations on load", () => {
   cy.contains("Test Query One", { timeout: 10000 }).should("be.visible");
   cy.checkA11yPage();
 });

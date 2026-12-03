@@ -17,7 +17,7 @@ describe("Query Builder", () => {
     cy.contains(/new query/i).should("be.visible");
   });
 
-  it("has no new accessibility violations", () => {
+  it("should have no detectable accessibility violations on load", () => {
     cy.contains(/add.*group/i).should("be.visible");
     cy.checkA11yPage();
   });

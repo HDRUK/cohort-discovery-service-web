@@ -13,7 +13,7 @@ describe("Concept sets", () => {
     cy.contains("Internal Server Error").should("not.exist");
   });
 
-  it("has no new accessibility violations", () => {
+  it("should have no detectable accessibility violations on load", () => {
     cy.contains("Diabetes Concepts", { timeout: 10000 }).should("be.visible");
     cy.checkA11yPage();
   });

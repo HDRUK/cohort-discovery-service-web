@@ -14,7 +14,7 @@ describe("Query History", () => {
     cy.contains(/query history/i).should("be.visible");
   });
 
-  it("has no new accessibility violations", () => {
+  it("should have no detectable accessibility violations on load", () => {
     cy.contains("Test Query One", { timeout: 10000 }).should("be.visible");
     cy.checkA11yPage();
   });

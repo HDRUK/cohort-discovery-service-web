@@ -15,7 +15,7 @@ describe("Term Directory", () => {
     cy.contains("Associated Collections").should("be.visible");
   });
 
-  it("has no new accessibility violations", () => {
+  it("should have no detectable accessibility violations on load", () => {
     cy.contains("Type 2 diabetes mellitus").should("be.visible");
     cy.checkA11yPage();
   });
