@@ -15,6 +15,12 @@ describe("Term Directory", () => {
     cy.contains("Associated Collections").should("be.visible");
   });
 
+  // Checked with the table filled, so its rows and controls are scanned too.
+  it("has no new accessibility violations", () => {
+    cy.contains("Type 2 diabetes mellitus").should("be.visible");
+    cy.checkA11yPage();
+  });
+
   it("renders rows from the fixture", () => {
     cy.contains("Type 2 diabetes mellitus").should("be.visible");
     cy.contains("Myocardial infarction").should("be.visible");

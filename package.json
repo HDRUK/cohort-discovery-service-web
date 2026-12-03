@@ -89,6 +89,7 @@
     "@types/react": "19.2.3",
     "@types/react-dom": "19.2.3",
     "@types/react-syntax-highlighter": "^15.5.13",
+    "axe-core": "^4.14.1",
     "baseline-browser-mapping": "^2.10.0",
     "browserslist": "^4.28.0",
     "cypress": "^16.4.0",

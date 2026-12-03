@@ -17,6 +17,13 @@ describe("Query Builder", () => {
     cy.contains(/new query/i).should("be.visible");
   });
 
+  // Researchers build every query here, so new accessibility problems
+  // (e.g. unnamed buttons) must not reach this page.
+  it("has no new accessibility violations", () => {
+    cy.contains(/add.*group/i).should("be.visible");
+    cy.checkA11yPage();
+  });
+
   it("shows Add Rule Group button", () => {
     cy.contains(/add.*group/i).should("be.visible");
   });
