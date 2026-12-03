@@ -29,9 +29,10 @@ const RefreshButton = ({
   const router = useRouter();
   const title = !isProd || showTooltip ? label : null;
   return (
-    <Tooltip title={title}>
-      <Box display="flex" alignItems="center" gap={1}>
+    <Box display="flex" alignItems="center" gap={1}>
+      <Tooltip title={title}>
         <IconButton
+          aria-label={label}
           onClick={async (e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -42,9 +43,9 @@ const RefreshButton = ({
         >
           <RefreshIcon fontSize={"small"} />
         </IconButton>
-        {text && <Typography variant="body2">{text}</Typography>}
-      </Box>
-    </Tooltip>
+      </Tooltip>
+      {text && <Typography variant="body2">{text}</Typography>}
+    </Box>
   );
 };
 
