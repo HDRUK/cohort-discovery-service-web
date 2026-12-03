@@ -14,7 +14,6 @@ describe("Query History", () => {
     cy.contains(/query history/i).should("be.visible");
   });
 
-  // Checked with the table filled, so its rows and actions are scanned too.
   it("has no new accessibility violations", () => {
     cy.contains("Test Query One", { timeout: 10000 }).should("be.visible");
     cy.checkA11yPage();

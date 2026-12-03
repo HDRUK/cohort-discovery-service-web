@@ -13,7 +13,6 @@ describe("Concept sets", () => {
     cy.contains("Internal Server Error").should("not.exist");
   });
 
-  // Checked with concept sets loaded, so the list and its actions are scanned.
   it("has no new accessibility violations", () => {
     cy.contains("Diabetes Concepts", { timeout: 10000 }).should("be.visible");
     cy.checkA11yPage();
