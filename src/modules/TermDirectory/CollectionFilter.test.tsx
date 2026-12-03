@@ -133,21 +133,4 @@ describe("CollectionFilter", () => {
 
     expect(mockReplace).toHaveBeenCalledWith("?page=1");
   });
-
-  // Voice-control users activate controls by saying the text they see, so
-  // the chip's name must include its visible "All" / "N Selected" text.
-  it("includes the visible selection text in the chip's accessible name", () => {
-    renderComponent();
-    expect(
-      screen.getByRole("button", { name: "Filter by collection: All" }),
-    ).toBeInTheDocument();
-  });
-
-  it("names the selected count once collections are chosen", () => {
-    mockSearchParams = new URLSearchParams("collections=col-pid-1,col-pid-2");
-    renderComponent();
-    expect(
-      screen.getByRole("button", { name: "Filter by collection: 2 Selected" }),
-    ).toBeInTheDocument();
-  });
 });

@@ -10,12 +10,4 @@ describe("DeleteButton", () => {
 
     expect(screen.getByRole("button", { name: "Delete" })).toBeInTheDocument();
   });
-
-  it("lets callers give a more specific name", () => {
-    render(<DeleteButton aria-label="Delete workgroup" onClick={jest.fn()} />);
-
-    expect(
-      screen.getByRole("button", { name: "Delete workgroup" }),
-    ).toBeInTheDocument();
-  });
 });

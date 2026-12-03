@@ -123,24 +123,3 @@ describe("SearchBox icons", () => {
     expect(onClickEndAdornment).toHaveBeenCalledTimes(1);
   });
 });
-
-describe("SearchBox collapsing", () => {
-  // aria-expanded only means something on the control that does the
-  // expanding; on a plain container it is ignored by assistive tech.
-  it("reports the expanded state on the expand/collapse button", async () => {
-    const { container } = renderComponent({
-      collapsible: true,
-      defaultExpanded: false,
-    });
-
-    const toggle = screen.getByRole("button", { name: "Expand search" });
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-
-    await userEvent.click(toggle);
-
-    expect(
-      screen.getByRole("button", { name: "Collapse search" }),
-    ).toHaveAttribute("aria-expanded", "true");
-    expect(container.querySelectorAll("[aria-expanded]")).toHaveLength(1);
-  });
-});

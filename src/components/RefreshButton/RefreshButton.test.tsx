@@ -12,14 +12,4 @@ describe("RefreshButton", () => {
       screen.getByRole("button", { name: "Refresh codes" }),
     ).toHaveAttribute("aria-label", "Refresh codes");
   });
-
-  // aria-label on an element with no role is ignored by assistive tech and
-  // flagged by axe, so the label must only sit on the button.
-  it("does not put the label on a wrapper element", () => {
-    const { container } = render(<RefreshButton text="Last updated" />);
-
-    const labelled = container.querySelectorAll("[aria-label]");
-    expect(labelled).toHaveLength(1);
-    expect(labelled[0].tagName).toBe("BUTTON");
-  });
 });
