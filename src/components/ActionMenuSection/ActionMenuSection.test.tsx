@@ -20,4 +20,19 @@ describe("ActionMenuSection", () => {
       "Section content",
     );
   });
+
+  // A scrolling panel must be focusable, or keyboard users cannot scroll
+  // to the text below the fold.
+  it("lets keyboard users reach a scrollable section", () => {
+    render(
+      <ActionMenuSection title="Guidance" fixedExpanded scrollable>
+        Long guidance text
+      </ActionMenuSection>,
+    );
+
+    expect(screen.getByText("Long guidance text")).toHaveAttribute(
+      "tabindex",
+      "0",
+    );
+  });
 });

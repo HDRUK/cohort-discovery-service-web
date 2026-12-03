@@ -73,6 +73,7 @@ const CollectionTelemetry = ({
 
           <FormControl size="small" sx={{ minWidth: 110 }}>
             <Select
+              inputProps={{ "aria-label": "Bin unit" }}
               value={binDraft.unit}
               onChange={(event) =>
                 handleBinUnitChange(event.target.value as BinUnit)

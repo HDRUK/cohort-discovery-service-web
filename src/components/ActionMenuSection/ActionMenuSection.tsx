@@ -196,6 +196,8 @@ const ActionMenuSection = ({
 
         <AccordionDetails
           id={`${baseId}-content`}
+          // Focusable so keyboard users can scroll it.
+          tabIndex={scrollable ? 0 : undefined}
           sx={{
             p: 0,
             display: "flex",
