@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useMemo, useCallback } from "react";
-import { usePathname } from "next/navigation";
 
 import TabsShell from "@/components/TabsShell";
 import { routes } from "../../config/routes";
@@ -15,10 +14,16 @@ import { Stack, Typography } from "@mui/material";
 import { alpha } from "@mui/material/styles";
 import { useUiPreferences } from "@/store/uiPreferencesStore";
 import { useSessionUserState } from "@/contexts/SessionDataContext";
-import { TOP_MENU_PLACEHOLDER_TAB, currentTopMenuTab } from "./topMenuTabs";
+import {
+  TOP_MENU_PLACEHOLDER_TAB,
+  currentTopMenuTab,
+} from "./topMenuSelection";
 
-export default function TopMenu() {
-  const pathname = usePathname();
+interface TopMenuTabsProps {
+  pathname: string | null;
+}
+
+export default function TopMenuTabs({ pathname }: TopMenuTabsProps) {
   const { user, isPending } = useSessionUserState();
   const { isStandalone } = useApplicationMode();
 

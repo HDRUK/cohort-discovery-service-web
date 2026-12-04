@@ -50,7 +50,9 @@ The pending states:
 
 - **`HdrukHeaderBar`** passes `accountLoading={isPending}` to `@hdruk/ui`'s `Header`, which draws a 36px circle and a name bar where the avatar and name go.
 - **`DefaultHeaderBar`** draws the same shapes itself.
-- **`TopMenu`** adds `TOP_MENU_PLACEHOLDER_TAB` (`src/components/TopMenu/topMenuTabs.ts`), a `TabsShell` tab with `loading: true`, so its label is a skeleton. `currentTopMenuTab` selects it when the path belongs to a tab that hasn't loaded yet (`/admin`, `/custodian-admin/…`), so Cohort Discovery isn't highlighted and then dropped.
+- **`TopMenuTabs`** adds `TOP_MENU_PLACEHOLDER_TAB` (`src/components/TopMenu/topMenuSelection.ts`), a `TabsShell` tab with `loading: true`, so its label is a skeleton. `currentTopMenuTab` selects it when the path belongs to a tab that hasn't loaded yet (`/admin`, `/custodian-admin/…`), so Cohort Discovery isn't highlighted and then dropped.
+
+The top menu still needs one `<Suspense>`, for the path rather than the session. `usePathname()` is URL data, so on a route with a dynamic segment (`/admin/collection-health/[pid]`) it isn't known when the shell is prerendered. `TopMenu` reads the path and renders `TopMenuTabs`. `AppShell` wraps `TopMenu` in `<Suspense fallback={<TopMenuTabs pathname={null} />}>`, so the fallback is the same tabs with the placeholder selected. On static routes the path is known at build time and the fallback is never used.
 
 Use `useSessionUserState()` for anything in the app chrome, which sits outside the page's Suspense boundaries. Page content keeps `useSessionData()`/`useSessionUser()` inside Suspense, with fallbacks shaped like the content.
 

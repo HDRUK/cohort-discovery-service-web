@@ -6,12 +6,13 @@ export const TOP_MENU_PLACEHOLDER_TAB: TabType = {
   loading: true,
 };
 
-const isUnder = (pathname: string, matchPath: string): boolean =>
-  pathname === matchPath || pathname.startsWith(`${matchPath}/`);
+const isUnder = (pathname: string | null, matchPath: string): boolean =>
+  !!pathname &&
+  (pathname === matchPath || pathname.startsWith(`${matchPath}/`));
 
 export const currentTopMenuTab = (
   tabs: TabType[],
-  pathname: string,
+  pathname: string | null,
 ): string | number => {
   const matching = tabs.find((tab) => {
     const matchPath = tab.route ?? tab.href;

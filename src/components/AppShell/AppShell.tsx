@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import TopMenu from "@/components/TopMenu";
+import TopMenu, { TopMenuTabs } from "@/components/TopMenu";
 import HeaderBar from "@/components/HeaderBar";
 import AccessBanner from "@/components/AccessBanner";
 import Footer from "@/components/Footer";
@@ -46,7 +46,11 @@ const AppShell = async ({ children }: { children: React.ReactNode }) => {
             minHeight: 0,
           }}
         >
-          {!hideNav && <TopMenu />}
+          {!hideNav && (
+            <Suspense fallback={<TopMenuTabs pathname={null} />}>
+              <TopMenu />
+            </Suspense>
+          )}
 
           <Box
             component="main"
