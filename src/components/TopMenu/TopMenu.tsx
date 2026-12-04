@@ -12,6 +12,7 @@ import HelpTooltip from "../HelpTooltip";
 import { useApplicationMode } from "@/providers/ApplicationModeProvider";
 import { TermDirectoryIcon } from "@/icons/TermDirectoryIcon";
 import { Stack, Typography } from "@mui/material";
+import { alpha } from "@mui/material/styles";
 import { useUiPreferences } from "@/store/uiPreferencesStore";
 import { useSessionUserState } from "@/contexts/SessionDataContext";
 import { TOP_MENU_PLACEHOLDER_TAB, currentTopMenuTab } from "./topMenuTabs";
@@ -171,6 +172,9 @@ export default function TopMenu() {
             color: theme.palette.secondary.contrastText,
             "& .MuiSvgIcon-root": {
               color: "inherit",
+            },
+            "& .MuiSkeleton-root": {
+              bgcolor: alpha(theme.palette.secondary.contrastText, 0.3),
             },
           },
         })}
