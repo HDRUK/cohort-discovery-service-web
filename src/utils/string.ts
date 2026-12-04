@@ -35,7 +35,7 @@ const capVarChar = (
   max = DEFAULT_MAX_VARCHAR_LENGTH,
   addDots = false,
 ) =>
-  `${[...s].slice(0, max).join("")} ${s.length > max && addDots ? "..." : ""}`;
+  `${[...s].slice(0, max).join("")}${s.length > max && addDots ? " ..." : ""}`;
 
 const paramsToString = (params?: URLSearchParams | string) => {
   if (!params) return "";
