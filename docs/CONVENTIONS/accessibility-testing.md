@@ -43,6 +43,21 @@ it("should have no detectable accessibility violations on load", () => {
 
 Violations are printed to the terminal, and so the CI output, in the same format as Safe People Registry: a count, a table of each rule with its impact, description and number of elements, then each element's selector and HTML.
 
+## Finding the results
+
+The check runs in the "Cypress E2E" job (`.github/workflows/e2e.yml`): on PRs once they are out of draft, on pushes to `dev`, and nightly on `dev`.
+
+Since violations do not fail the test, the PR still shows a passing check, so look at the log on PRs that change UI on the checked pages:
+
+1. Open the PR's "Cypress E2E" check, then the "Run Cypress tests" step.
+2. Search for `violations detected` (or `violation detected` for one). No match means none were found. Searching for just `accessibility violation` also matches the test names, so it always finds something.
+
+Or, from the terminal on the PR's branch:
+
+```bash
+gh run view $(gh run list --workflow e2e.yml --branch "$(git branch --show-current)" -L 1 --json databaseId -q '.[0].databaseId') --log | grep -E -A20 "accessibility violations? detected"
+```
+
 ## Limits
 
 Automated checks find roughly a third of WCAG issues. They do not cover keyboard use, focus order, zoom or how a screen reader reads a page, which need manual testing.
