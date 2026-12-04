@@ -1,5 +1,5 @@
-import { Box, Skeleton } from "@mui/material";
-import TopMenu from "@/components/TopMenu";
+import { Box } from "@mui/material";
+import TopMenu, { TopMenuTabs } from "@/components/TopMenu";
 import HeaderBar from "@/components/HeaderBar";
 import AccessBanner from "@/components/AccessBanner";
 import Footer from "@/components/Footer";
@@ -7,7 +7,6 @@ import SupportPopOut from "@/components/SupportPopOut/SupportPopOut";
 import { isStandalone } from "@/utils/modes";
 import { Suspense } from "react";
 import { getCopyrightText } from "@/utils/getCopyrightText";
-import { SessionDataProvider } from "@/contexts/SessionDataContext";
 
 const hideNav = process.env.HIDE_NAV === "1";
 const applicationMode = process.env.APPLICATION_MODE;
@@ -28,17 +27,7 @@ const AppShell = async ({ children }: { children: React.ReactNode }) => {
       >
         {!standalone && <SupportPopOut />}
 
-        {!hideNav && (
-          <Suspense
-            fallback={
-              <SessionDataProvider value={null}>
-                <HeaderBar />
-              </SessionDataProvider>
-            }
-          >
-            <HeaderBar />
-          </Suspense>
-        )}
+        {!hideNav && <HeaderBar />}
 
         {!hideNav && (
           <Suspense>
@@ -58,16 +47,7 @@ const AppShell = async ({ children }: { children: React.ReactNode }) => {
           }}
         >
           {!hideNav && (
-            <Suspense
-              fallback={
-                <Box sx={{ display: "flex", px: 2, py: 1 }}>
-                  <Skeleton
-                    variant="rounded"
-                    sx={{ width: "100%", height: "40px" }}
-                  />
-                </Box>
-              }
-            >
+            <Suspense fallback={<TopMenuTabs pathname={null} />}>
               <TopMenu />
             </Suspense>
           )}

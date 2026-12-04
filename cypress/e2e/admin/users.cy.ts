@@ -11,8 +11,10 @@ describe("Admin – Users", () => {
   });
 
   it("shows the users management title", () => {
-    cy.contains(/users/i, { timeout: 10000 }).should("be.visible");
-    cy.contains(/management/i, { timeout: 10000 }).should("be.visible");
+    cy.get("main").contains(/users/i, { timeout: 10000 }).should("be.visible");
+    cy.get("main")
+      .contains(/management/i, { timeout: 10000 })
+      .should("be.visible");
   });
 
   it("offers a search box for finding users", () => {

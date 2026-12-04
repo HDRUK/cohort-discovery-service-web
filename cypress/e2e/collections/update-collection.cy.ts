@@ -14,21 +14,21 @@ describe("Update collection", () => {
 
   it("shows an edit/update action for each collection row", () => {
     // Selecting a row reveals the edit toggle in the right panel
-    cy.contains("Test Dataset Alpha", { timeout: 15000 }).click();
+    cy.contains("Test Dataset Alpha", { timeout: 15000 }).hydrated().click();
     cy.get('[data-testid="edit-panel-toggle"]', { timeout: 10000 }).should(
       "exist",
     );
   });
 
   it("opens the edit form when the edit action is clicked", () => {
-    cy.contains("Test Dataset Alpha", { timeout: 15000 }).click();
+    cy.contains("Test Dataset Alpha", { timeout: 15000 }).hydrated().click();
     cy.get('[data-testid="edit-panel-toggle"]', { timeout: 10000 }).click();
     // Input should now be editable with the current collection name
     cy.get('input[value*="Test Dataset"]', { timeout: 5000 }).should("exist");
   });
 
   it("saves changes without error", () => {
-    cy.contains("Test Dataset Alpha", { timeout: 15000 }).click();
+    cy.contains("Test Dataset Alpha", { timeout: 15000 }).hydrated().click();
     cy.get('[data-testid="edit-panel-toggle"]', { timeout: 10000 }).click();
     cy.get('input[value*="Test Dataset"]', { timeout: 5000 })
       .first()
