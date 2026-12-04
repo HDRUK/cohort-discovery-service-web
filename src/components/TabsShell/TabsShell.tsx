@@ -1,7 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { Box, BoxProps, Tab, IconButton, Typography } from "@mui/material";
+import {
+  Box,
+  BoxProps,
+  Tab,
+  IconButton,
+  Skeleton,
+  Typography,
+} from "@mui/material";
+import { visuallyHidden } from "@mui/utils";
 import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
@@ -15,6 +23,7 @@ import {
   tabContentSx as defaultTabContentSx,
   tabListSx as defaultTabListSx,
   tabPanelSx,
+  TAB_LABEL_SKELETON_WIDTH,
 } from "./TabsShell.styles";
 import { useRouter } from "next/navigation";
 import { mergeSx } from "@/utils/helpers";
@@ -30,6 +39,9 @@ export type TabType = {
   route?: string;
   onCloseHref?: string;
   disabled?: boolean;
+  // shows a placeholder bar instead of the label; screen readers still hear
+  // the label, and the tab is marked aria-busy
+  loading?: boolean;
   handleClose?: () => void;
 };
 
@@ -97,6 +109,7 @@ export default function TabsShell({
                   href,
                   onCloseHref,
                   disabled = false,
+                  loading = false,
                 },
                 i,
               ) => {
@@ -106,6 +119,7 @@ export default function TabsShell({
                     value={id || i}
                     key={id || label}
                     aria-label={iconOnly ? label : undefined}
+                    aria-busy={loading || undefined}
                     icon={icon}
                     iconPosition="start"
                     label={
@@ -133,14 +147,25 @@ export default function TabsShell({
                           {!iconOnly && (
                             <Box
                               component="span"
-                              sx={{
-                                overflow: "hidden",
-                                textOverflow: "ellipsis",
-                                whiteSpace: "nowrap",
-                              }}
+                              sx={
+                                loading
+                                  ? visuallyHidden
+                                  : {
+                                      overflow: "hidden",
+                                      textOverflow: "ellipsis",
+                                      whiteSpace: "nowrap",
+                                    }
+                              }
                             >
                               {label}
                             </Box>
+                          )}
+                          {!iconOnly && loading && (
+                            <Skeleton
+                              variant="text"
+                              width={TAB_LABEL_SKELETON_WIDTH}
+                              sx={{ display: "inline-block", flexShrink: 0 }}
+                            />
                           )}
                           {onCloseHref && (
                             <IconButton

@@ -54,3 +54,44 @@ describe("TabsShell closable tabs", () => {
     );
   });
 });
+
+// a loading tab shows a placeholder bar, but screen readers still hear the
+// label and are told the tab is busy
+describe("TabsShell loading tabs", () => {
+  const renderLoadingTab = () =>
+    render(
+      <TabsShell
+        forceValue
+        value="new-query"
+        tabs={[
+          { id: "new-query", label: "New Query", href: "/dashboard/new-query" },
+          {
+            id: "query-result-1",
+            label: "Result: Loading…",
+            loading: true,
+            href: "/dashboard/query-result-1",
+            onCloseHref: CLOSE_HREF,
+          },
+        ]}
+      />,
+    );
+
+  it("keeps the loading tab's name and marks it busy", () => {
+    renderLoadingTab();
+
+    expect(
+      screen.getByRole("tab", { name: /^Result: Loading…/ }),
+    ).toHaveAttribute("aria-busy", "true");
+    expect(
+      screen.getByRole("button", { name: "Close Result: Loading…" }),
+    ).toBeInTheDocument();
+  });
+
+  it("does not mark other tabs busy", () => {
+    renderLoadingTab();
+
+    expect(screen.getByRole("tab", { name: /New Query/ })).not.toHaveAttribute(
+      "aria-busy",
+    );
+  });
+});

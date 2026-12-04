@@ -10,7 +10,7 @@ import { ApiResponse, Query } from "@/types/api";
 import {
   buildDashboardTabs,
   parseOpenQueries,
-  resultTabLabel,
+  resultTab,
 } from "../dashboardTabs";
 
 const DashboardTabs = () => {
@@ -27,7 +27,7 @@ const DashboardTabs = () => {
   });
 
   const tabs = buildDashboardTabs(openQueries, (pid) =>
-    resultTabLabel(openQueryResults[openQueries.indexOf(pid)]?.data?.data),
+    resultTab(openQueryResults[openQueries.indexOf(pid)]?.data?.data),
   );
 
   return (

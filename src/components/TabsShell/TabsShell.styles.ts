@@ -6,6 +6,10 @@ type Sx = SxProps<Theme>;
 // See docs/CONVENTIONS/tab-bar-height.md.
 export const TAB_BAR_HEIGHT = 40;
 
+// Width of the placeholder bar shown in place of a loading tab's label. Fixed,
+// so the bar doesn't change between renders.
+export const TAB_LABEL_SKELETON_WIDTH = 120;
+
 export const rootSx: Sx = {
   display: "flex",
   flexDirection: "column",

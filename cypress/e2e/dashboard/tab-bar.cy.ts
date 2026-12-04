@@ -68,7 +68,7 @@ describe("Dashboard tab bar", () => {
     });
   });
 
-  it("shows a one-line placeholder while the result tab's query loads", () => {
+  it("shows a busy, one-line placeholder while the result tab's query loads", () => {
     cy.intercept(QUERY_API, (req) => {
       req.on("response", (res) => {
         res.setDelay(2000);
@@ -76,10 +76,15 @@ describe("Dashboard tab bar", () => {
     }).as("query");
 
     cy.visit(routes.dashboardQueryResult(QUERY_PID, [QUERY_PID]));
-    cy.contains('[role="tab"]', "Result: Loading…").should(expectOneLineLabel);
+    cy.get('[role="tab"][aria-busy="true"]').should(($tab) => {
+      expectOneLineLabel($tab);
+      expect(rectOf($tab).height, "busy tab height").to.equal(TAB_BAR_HEIGHT);
+    });
 
     cy.wait("@query");
-    cy.contains('[role="tab"]', RESULT_TAB_LABEL).should(expectOneLineLabel);
+    cy.contains('[role="tab"]', RESULT_TAB_LABEL)
+      .should("not.have.attr", "aria-busy")
+      .and(expectOneLineLabel);
   });
 
   it("keeps a long query name on one line with its close button in view", () => {
