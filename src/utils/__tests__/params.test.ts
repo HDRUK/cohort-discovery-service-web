@@ -67,10 +67,13 @@ describe("buildQueryHistoryParams", () => {
     expect(params.get("page")).toBe("2");
   });
 
-  it("maps the search term to name[]", () => {
+  it("sends the search term as search_term, not name[]", () => {
+    // name[] only matches the query name, which is often just a UUID.
+    // search_term also matches the concept names users see in the query text.
     const params = buildQueryHistoryParams({ search_term: "diabetes" });
 
-    expect(params.get("name[]")).toBe("diabetes");
+    expect(params.get("search_term")).toBe("diabetes");
+    expect(params.has("name[]")).toBe(false);
   });
 
   it("clamps per_page", () => {

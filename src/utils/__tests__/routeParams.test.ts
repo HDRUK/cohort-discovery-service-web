@@ -57,7 +57,7 @@ describe("parseQueryListParams", () => {
   it("keeps only the params the API takes", () => {
     const params = parseQueryListParams(
       new URLSearchParams(
-        "page=2&per_page=10&sort=name:asc&name[]=diabetes&open_queries=a,b&url=https://example.com",
+        "page=2&per_page=10&sort=name:asc&search_term=diabetes&open_queries=a,b&url=https://example.com",
       ),
     );
 
@@ -65,8 +65,15 @@ describe("parseQueryListParams", () => {
       page: "2",
       per_page: "10",
       sort: "name:asc",
-      "name[]": "diabetes",
+      search_term: "diabetes",
     });
+  });
+
+  it("no longer forwards name[], since the search goes through search_term", () => {
+    const params = parseQueryListParams(new URLSearchParams("name[]=diabetes"));
+
+    expect(params.has("name[]")).toBe(false);
+    expect(params.has("search_term")).toBe(false);
   });
 
   it("clamps per_page and drops an invalid page", () => {
