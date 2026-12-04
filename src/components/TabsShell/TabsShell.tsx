@@ -39,8 +39,6 @@ export type TabType = {
   route?: string;
   onCloseHref?: string;
   disabled?: boolean;
-  // shows a placeholder bar instead of the label; screen readers still hear
-  // the label, and the tab is marked aria-busy
   loading?: boolean;
   handleClose?: () => void;
 };
@@ -134,8 +132,6 @@ export default function TabsShell({
                               display: "inline-flex",
                               alignItems: "center",
                               gap: 0.5,
-                              // lets the label shrink to fit the tab, so the
-                              // text below can end in an ellipsis
                               minWidth: 0,
                             },
                             properValue === (id ?? i).toString()

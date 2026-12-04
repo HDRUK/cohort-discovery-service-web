@@ -8,8 +8,6 @@ import TabsShell from "@/components/TabsShell";
 import { TAB_BAR_HEIGHT } from "@/components/TabsShell/TabsShell.styles";
 import Title from "@/components/Title";
 
-// The selected tab's underline sits below the tabs, so the bar is that much
-// taller than the tabs themselves.
 const INDICATOR_HEIGHT = 2;
 const HELP_BAR_HEIGHT = TAB_BAR_HEIGHT + INDICATOR_HEIGHT;
 

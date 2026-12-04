@@ -2,12 +2,8 @@ import { SxProps, Theme } from "@mui/material/styles";
 
 type Sx = SxProps<Theme>;
 
-// Height of every tab bar: the header, the MUI Tabs root and each Tab.
-// See docs/CONVENTIONS/tab-bar-height.md.
 export const TAB_BAR_HEIGHT = 40;
 
-// Width of the placeholder bar shown in place of a loading tab's label. Fixed,
-// so the bar doesn't change between renders.
 export const TAB_LABEL_SKELETON_WIDTH = 120;
 
 export const rootSx: Sx = {
@@ -19,8 +15,6 @@ export const rootSx: Sx = {
   overflow: "hidden",
 };
 
-// A fixed height stops a tab growing with its content; MUI's Tab is
-// border-box with `overflow: hidden`, so content taller than this is clipped.
 export const tabSx: Sx = {
   minWidth: 200,
   minHeight: TAB_BAR_HEIGHT,
@@ -42,7 +36,6 @@ export const tabContentSx: Sx = {
   minHeight: 0,
 };
 
-// MUI's Tabs root defaults to `minHeight: 48`.
 export const tabListSx: Sx = {
   width: "100%",
   minHeight: TAB_BAR_HEIGHT,
