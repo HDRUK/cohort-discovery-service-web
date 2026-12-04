@@ -17,7 +17,7 @@ declare global {
           isAdmin?: boolean;
           custodianPid?: string;
           disabledFeatures?: string[];
-        }
+        },
       ): Chainable<void>;
 
       /** Remove the auth cookie, simulating a logged-out state. */
@@ -105,8 +105,6 @@ const A11Y_OPTIONS: RunOptions = {
   },
 };
 
-// Same output as Safe People Registry's check: a count, a summary
-// table, then each element's selector and HTML.
 const logViolations = (violations: Result[]) => {
   cy.task(
     "log",
