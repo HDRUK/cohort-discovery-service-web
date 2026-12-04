@@ -27,7 +27,7 @@ const DashboardTabs = () => {
   });
 
   const tabs = buildDashboardTabs(openQueries, (pid) =>
-    resultTabLabel(openQueryResults[openQueries.indexOf(pid)]?.data?.data, pid),
+    resultTabLabel(openQueryResults[openQueries.indexOf(pid)]?.data?.data),
   );
 
   return (
