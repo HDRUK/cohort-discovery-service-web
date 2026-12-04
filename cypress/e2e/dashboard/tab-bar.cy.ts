@@ -82,9 +82,12 @@ describe("Dashboard tab bar", () => {
     });
 
     cy.wait("@query");
-    cy.contains('[role="tab"]', RESULT_TAB_LABEL)
-      .should("not.have.attr", "aria-busy")
-      .and(expectOneLineLabel);
+    // one callback: a `have.attr` assertion would pass the attribute's value,
+    // not the tab, on to the next assertion
+    cy.contains('[role="tab"]', RESULT_TAB_LABEL).should(($tab) => {
+      expect($tab, "tab once loaded").not.to.have.attr("aria-busy");
+      expectOneLineLabel($tab);
+    });
   });
 
   it("keeps a long query name on one line with its close button in view", () => {
