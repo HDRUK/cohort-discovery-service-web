@@ -29,8 +29,28 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: routes.home,
+        destination: routes.dashboardNewQuery(),
+        permanent: false,
+      },
+      {
         source: routes.dashboard,
         destination: routes.dashboardNewQuery(),
+        permanent: false,
+      },
+      {
+        source: routes.admin,
+        destination: routes.adminWorkgroups,
+        permanent: false,
+      },
+      {
+        source: routes.help(),
+        destination: routes.help("overview"),
+        permanent: false,
+      },
+      {
+        source: routes.teamHome(":custodianPid"),
+        destination: routes.teamHosts(":custodianPid"),
         permanent: false,
       },
     ];
