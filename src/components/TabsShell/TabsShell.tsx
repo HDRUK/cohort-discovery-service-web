@@ -114,7 +114,13 @@ export default function TabsShell({
                           variant="body1"
                           component="span"
                           sx={mergeSx(
-                            { p: 0, m: 0 },
+                            {
+                              p: 0,
+                              m: 0,
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: 0.5,
+                            },
                             properValue === (id ?? i).toString()
                               ? { fontWeight: "600" }
                               : {},
@@ -125,13 +131,15 @@ export default function TabsShell({
                           {onCloseHref && (
                             <IconButton
                               size="small"
+                              aria-label={`Close ${label}`}
+                              sx={{ p: 0.25 }}
                               onClick={async (e) => {
                                 e.preventDefault();
                                 e.stopPropagation();
                                 router.replace(onCloseHref);
                               }}
                             >
-                              <CloseIcon />
+                              <CloseIcon fontSize="small" />
                             </IconButton>
                           )}
                         </Typography>
