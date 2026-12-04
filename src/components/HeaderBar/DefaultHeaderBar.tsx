@@ -1,12 +1,12 @@
 "use client";
 
-import { AppBar, Toolbar, Box, Skeleton, Typography } from "@mui/material";
+import { AppBar, Toolbar, Box } from "@mui/material";
 import Image from "next/image";
 import Link from "next/link";
-import userIcon from "@/assets/user_logo.svg";
 import logo from "@branding/assets/logo.svg";
 import branding from "@branding/branding.config";
-import PositionedMenu, { PositionedMenuItem } from "../PositionedMenu";
+import { PositionedMenuItem } from "../PositionedMenu";
+import HeaderAccount from "./HeaderAccount";
 import { useRouter } from "next/navigation";
 import { useSessionUserState } from "@/contexts/SessionDataContext";
 import { useApplicationMode } from "@/providers/ApplicationModeProvider";
@@ -91,21 +91,7 @@ const DefaultHeaderBar = () => {
           </Link>
         </Box>
 
-        {isPending && (
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-            <Skeleton variant="circular" width={36} height={36} />
-            <Skeleton variant="text" width={80} />
-          </Box>
-        )}
-
-        {user && (
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-            <PositionedMenu isIcon items={links}>
-              <Image priority src={userIcon} alt="user icon" />
-            </PositionedMenu>
-            <Typography color="secondary.contrastText">{user.name}</Typography>
-          </Box>
-        )}
+        <HeaderAccount user={user} isPending={isPending} items={links} />
       </Toolbar>
     </AppBar>
     <SignOutOverlay open={isSigningOut} />
