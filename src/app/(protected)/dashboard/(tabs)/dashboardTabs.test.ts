@@ -34,7 +34,6 @@ describe("resultPidFrom", () => {
 });
 
 describe("resultTab", () => {
-  // a pid is too long for a tab and means nothing to the user
   it("is loading, with a placeholder label, while the query loads", () => {
     expect(resultTab(undefined)).toEqual({
       label: "Result: Loading…",
