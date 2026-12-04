@@ -66,7 +66,8 @@ const ActionMenuSection = ({
   ...rest
 }: ActionMenuSectionProps) => {
   const titleLowercase = typeof title === "string" ? title.toLowerCase() : "";
-  const baseId = id ?? (titleLowercase || "section");
+  // HTML ids cannot contain spaces, or aria-controls points at nothing.
+  const baseId = (id ?? (titleLowercase || "section")).replace(/\s+/g, "-");
 
   const [ref, size] = useElementSize<HTMLDivElement>(baseId, {}, 10);
   const width = size.width as number;
@@ -195,6 +196,8 @@ const ActionMenuSection = ({
 
         <AccordionDetails
           id={`${baseId}-content`}
+          // Focusable so keyboard users can scroll it.
+          tabIndex={scrollable ? 0 : undefined}
           sx={{
             p: 0,
             display: "flex",

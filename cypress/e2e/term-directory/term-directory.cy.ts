@@ -15,6 +15,11 @@ describe("Term Directory", () => {
     cy.contains("Associated Collections").should("be.visible");
   });
 
+  it("should have no detectable accessibility violations on load", () => {
+    cy.contains("Type 2 diabetes mellitus").should("be.visible");
+    cy.checkA11yPage();
+  });
+
   it("renders rows from the fixture", () => {
     cy.contains("Type 2 diabetes mellitus").should("be.visible");
     cy.contains("Myocardial infarction").should("be.visible");

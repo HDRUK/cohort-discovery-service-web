@@ -95,3 +95,28 @@ describe("TabsShell loading tabs", () => {
     );
   });
 });
+
+const tabs = [
+  { id: "/first", label: "First", href: "/first" },
+  { id: "/second", label: "Second", href: "/second" },
+];
+
+describe("TabsShell tab panel", () => {
+  // Most pages pass their content as children (one route per tab). The
+  // selected tab must point at a real tab panel holding that content, or
+  // screen readers cannot tell which content the tab controls.
+  it("connects the selected tab to a panel wrapping its children", () => {
+    render(
+      <TabsShell tabs={tabs} value="/first" forceValue>
+        First page content
+      </TabsShell>,
+    );
+
+    const selectedTab = screen.getByRole("tab", { name: "First" });
+    const panel = screen.getByRole("tabpanel");
+
+    expect(selectedTab).toHaveAttribute("aria-controls", panel.id);
+    expect(panel).toHaveAttribute("aria-labelledby", selectedTab.id);
+    expect(panel).toHaveTextContent("First page content");
+  });
+});

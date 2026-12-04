@@ -81,7 +81,9 @@ const CollectionFilter = () => {
   return (
     <Title centerTitleContent title="Filter Collections /" sx={{ mr: 1.5 }}>
       <Chip
-        aria-label="Filter by collection"
+        aria-label={`Filter by collection: ${
+          selectedPids.length > 0 ? `${selectedPids.length} Selected` : "All"
+        }`}
         onClick={(event) => setAnchorEl(event.currentTarget)}
         sx={{
           bgcolor: open ? "secondary.main" : "white",
