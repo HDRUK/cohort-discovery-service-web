@@ -3,6 +3,7 @@ import { SxProps, Theme } from "@mui/material/styles";
 type Sx = SxProps<Theme>;
 
 // Height of every tab bar: the header, the MUI Tabs root and each Tab.
+// See docs/CONVENTIONS/tab-bar-height.md.
 export const TAB_BAR_HEIGHT = 40;
 
 export const rootSx: Sx = {
