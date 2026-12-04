@@ -5,7 +5,13 @@ import { Box, Paper } from "@mui/material";
 import { usePathname } from "next/navigation";
 import { routes } from "@/config/routes";
 import TabsShell from "@/components/TabsShell";
+import { TAB_BAR_HEIGHT } from "@/components/TabsShell/TabsShell.styles";
 import Title from "@/components/Title";
+
+// The selected tab's underline sits below the tabs, so the bar is that much
+// taller than the tabs themselves.
+const INDICATOR_HEIGHT = 2;
+const HELP_BAR_HEIGHT = TAB_BAR_HEIGHT + INDICATOR_HEIGHT;
 
 // The tutorial tabs, in display order. Each `slug` is a real route folder under
 // this directory (help/<slug>/page.tsx) — add a folder and a line here to add a
@@ -57,19 +63,21 @@ const HelpLayout = ({ children }: { children: ReactNode }) => {
             flex: "0 0 auto",
             overflow: "visible",
           }}
+          tabHeaderSx={{ height: HELP_BAR_HEIGHT }}
           tabListSx={(theme) => ({
             px: 2,
+            minHeight: HELP_BAR_HEIGHT,
+            height: HELP_BAR_HEIGHT,
             "& .Mui-selected": {
               bgcolor: "white !important",
             },
             "& .MuiTabs-indicator": {
-              top: 40,
+              top: "auto",
               bottom: 0,
               bgcolor: theme.palette.secondary.main,
               opacity: 1,
               borderRadius: 0,
-              height: 0.042,
-              paddingBottom: 0.042,
+              height: INDICATOR_HEIGHT,
             },
           })}
         />
