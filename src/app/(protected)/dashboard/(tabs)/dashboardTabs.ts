@@ -6,6 +6,7 @@ import { capVarChar } from "@/utils/string";
 
 const RESULT_TAB_PREFIX = "query-result-";
 const RESULT_LABEL_MAX_LENGTH = 30;
+const RESULT_LABEL_LOADING = "Loading…";
 
 export type DashboardTab = Omit<TabType, "page">;
 
@@ -20,9 +21,11 @@ export const resultPidFrom = (tabId: string): string | null =>
     ? tabId.slice(RESULT_TAB_PREFIX.length) || null
     : null;
 
-export const resultTabLabel = (query: Query | undefined, pid: string): string =>
+export const resultTabLabel = (query: Query | undefined): string =>
   `Result: ${
-    query ? capVarChar(getQueryName(query), RESULT_LABEL_MAX_LENGTH, true) : pid
+    query
+      ? capVarChar(getQueryName(query), RESULT_LABEL_MAX_LENGTH, true)
+      : RESULT_LABEL_LOADING
   }`;
 
 export const buildDashboardTabs = (

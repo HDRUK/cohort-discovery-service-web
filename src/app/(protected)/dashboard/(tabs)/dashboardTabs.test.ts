@@ -31,14 +31,15 @@ describe("resultPidFrom", () => {
 });
 
 describe("resultTabLabel", () => {
-  it("falls back to the pid while the query loads", () => {
-    expect(resultTabLabel(undefined, "abc")).toBe("Result: abc");
+  // a pid is too long for a tab and means nothing to the user
+  it("shows a loading placeholder while the query loads", () => {
+    expect(resultTabLabel(undefined)).toBe("Result: Loading…");
   });
 
   it("uses the query name once it has loaded", () => {
-    expect(
-      resultTabLabel({ name: "Diabetes cohort" } as Query, "abc").trim(),
-    ).toBe("Result: Diabetes cohort");
+    expect(resultTabLabel({ name: "Diabetes cohort" } as Query).trim()).toBe(
+      "Result: Diabetes cohort",
+    );
   });
 });
 
