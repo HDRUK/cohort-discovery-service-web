@@ -21,16 +21,19 @@ export const resultPidFrom = (tabId: string): string | null =>
     ? tabId.slice(RESULT_TAB_PREFIX.length) || null
     : null;
 
-export const resultTabLabel = (query: Query | undefined): string =>
-  `Result: ${
-    query
-      ? capVarChar(getQueryName(query), RESULT_LABEL_MAX_LENGTH, true)
-      : RESULT_LABEL_LOADING
-  }`;
+export type ResultTab = Required<Pick<DashboardTab, "label" | "loading">>;
+
+export const resultTab = (query: Query | undefined): ResultTab =>
+  query
+    ? {
+        label: `Result: ${capVarChar(getQueryName(query), RESULT_LABEL_MAX_LENGTH, true)}`,
+        loading: false,
+      }
+    : { label: `Result: ${RESULT_LABEL_LOADING}`, loading: true };
 
 export const buildDashboardTabs = (
   openQueries: string[],
-  labelFor: (pid: string) => string,
+  resultFor: (pid: string) => ResultTab,
 ): DashboardTab[] => [
   {
     id: "new-query",
@@ -44,7 +47,7 @@ export const buildDashboardTabs = (
   },
   ...openQueries.map((pid) => ({
     id: resultTabId(pid),
-    label: labelFor(pid),
+    ...resultFor(pid),
     href: routes.dashboardQueryResult(pid, openQueries),
     onCloseHref: routes.dashboardNewQuery(
       openQueries.filter((openPid) => openPid !== pid),

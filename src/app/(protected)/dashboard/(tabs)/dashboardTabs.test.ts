@@ -3,10 +3,13 @@ import {
   buildDashboardTabs,
   parseOpenQueries,
   resultPidFrom,
-  resultTabLabel,
+  resultTab,
 } from "./dashboardTabs";
 
-const labelFor = (pid: string) => `Result: ${pid}`;
+const resultFor = (pid: string) => ({
+  label: `Result: ${pid}`,
+  loading: false,
+});
 
 describe("parseOpenQueries", () => {
   it("splits the open query pids", () => {
@@ -30,33 +33,38 @@ describe("resultPidFrom", () => {
   });
 });
 
-describe("resultTabLabel", () => {
+describe("resultTab", () => {
   // a pid is too long for a tab and means nothing to the user
-  it("shows a loading placeholder while the query loads", () => {
-    expect(resultTabLabel(undefined)).toBe("Result: Loading…");
+  it("is loading, with a placeholder label, while the query loads", () => {
+    expect(resultTab(undefined)).toEqual({
+      label: "Result: Loading…",
+      loading: true,
+    });
   });
 
   it("uses the query name once it has loaded", () => {
-    expect(resultTabLabel({ name: "Diabetes cohort" } as Query).trim()).toBe(
-      "Result: Diabetes cohort",
-    );
+    const tab = resultTab({ name: "Diabetes cohort" } as Query);
+
+    expect(tab.loading).toBe(false);
+    expect(tab.label.trim()).toBe("Result: Diabetes cohort");
   });
 });
 
 describe("buildDashboardTabs", () => {
   it("always has the new query and history tabs", () => {
-    expect(buildDashboardTabs([], labelFor).map((tab) => tab.id)).toEqual([
+    expect(buildDashboardTabs([], resultFor).map((tab) => tab.id)).toEqual([
       "new-query",
       "query-history",
     ]);
   });
 
   it("adds a closable tab per open query that keeps the others open", () => {
-    const [, , first] = buildDashboardTabs(["a", "b"], labelFor);
+    const [, , first] = buildDashboardTabs(["a", "b"], resultFor);
 
     expect(first).toEqual({
       id: "query-result-a",
       label: "Result: a",
+      loading: false,
       href: "/dashboard/query-result-a?query=a&open_queries=a,b",
       onCloseHref: "/dashboard/new-query?open_queries=b",
     });
