@@ -1,6 +1,6 @@
 "use client";
 
-import { AppBar, Toolbar, Box, Typography } from "@mui/material";
+import { AppBar, Toolbar, Box, Skeleton, Typography } from "@mui/material";
 import Image from "next/image";
 import Link from "next/link";
 import userIcon from "@/assets/user_logo.svg";
@@ -8,7 +8,7 @@ import logo from "@branding/assets/logo.svg";
 import branding from "@branding/branding.config";
 import PositionedMenu, { PositionedMenuItem } from "../PositionedMenu";
 import { useRouter } from "next/navigation";
-import { useSessionUser } from "@/contexts/SessionDataContext";
+import { useSessionUserState } from "@/contexts/SessionDataContext";
 import { useApplicationMode } from "@/providers/ApplicationModeProvider";
 import { routes } from "@/config/routes";
 import { checkIsAdmin } from "@/utils/user";
@@ -20,10 +20,11 @@ const ORGANISATION_URL = getOrganisationUrl();
 
 const DefaultHeaderBar = () => {
   const router = useRouter();
-  const user = useSessionUser();
+  const { user, isPending } = useSessionUserState();
   const { isStandalone } = useApplicationMode();
   const { signOut, isSigningOut } = useSignOut();
-  const logoHref = user ? routes.dashboardNewQuery() : routes.login;
+  const logoHref =
+    user || isPending ? routes.dashboardNewQuery() : routes.login;
 
   const links: PositionedMenuItem[] = [
     ...(isStandalone
@@ -89,6 +90,13 @@ const DefaultHeaderBar = () => {
             <Image height={30} priority src={logo} alt={branding.logoAlt} />
           </Link>
         </Box>
+
+        {isPending && (
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            <Skeleton variant="circular" width={36} height={36} />
+            <Skeleton variant="text" width={80} />
+          </Box>
+        )}
 
         {user && (
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>

@@ -10,7 +10,7 @@ import { isExternalHref } from "@/utils/url";
 import { routes } from "@/config/routes";
 import { useApplicationMode } from "@/providers/ApplicationModeProvider";
 import { getOrganisationUrl } from "@/config/externalLinks";
-import { useSessionUser } from "@/contexts/SessionDataContext";
+import { useSessionUserState } from "@/contexts/SessionDataContext";
 import useSignOut from "@/hooks/useSignOut";
 import SignOutOverlay from "@/components/SignOutOverlay";
 
@@ -34,7 +34,7 @@ const HeaderLink = ({ href, rel, ...props }: HeaderLinkProps) => {
 };
 
 const HdrukHeader = () => {
-  const user = useSessionUser();
+  const { user, isPending } = useSessionUserState();
   const { isStandalone } = useApplicationMode();
   const { signOut, isSigningOut } = useSignOut();
   const [first, last] = (user?.name ?? "").trim().split(/\s+/, 2);
@@ -43,12 +43,14 @@ const HdrukHeader = () => {
   return (
     <>
       <Header
-        accountLoading={false}
+        accountLoading={isPending}
         logoHref={ORGANISATION_URL}
         brandingLogoImage={
           <Image height={30} priority src={logo} alt={branding.logoAlt} />
         }
-        brandingLogoHref={user ? routes.dashboardNewQuery() : routes.login}
+        brandingLogoHref={
+          user || isPending ? routes.dashboardNewQuery() : routes.login
+        }
         accountName={{ first, last }}
         accountNavigation={{
           profile: {

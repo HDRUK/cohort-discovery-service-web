@@ -13,11 +13,12 @@ import { useApplicationMode } from "@/providers/ApplicationModeProvider";
 import { TermDirectoryIcon } from "@/icons/TermDirectoryIcon";
 import { Stack, Typography } from "@mui/material";
 import { useUiPreferences } from "@/store/uiPreferencesStore";
-import { useSessionUser } from "@/contexts/SessionDataContext";
+import { useSessionUserState } from "@/contexts/SessionDataContext";
+import { TOP_MENU_PLACEHOLDER_TAB, currentTopMenuTab } from "./topMenuTabs";
 
 export default function TopMenu() {
   const pathname = usePathname();
-  const user = useSessionUser();
+  const { user, isPending } = useSessionUserState();
   const { isStandalone } = useApplicationMode();
 
   const dismissed = useUiPreferences((s) => s.dismissed.termDirectoryTooltip);
@@ -56,6 +57,7 @@ export default function TopMenu() {
         route: routes.dashboard,
         page: null,
       },
+      ...(isPending ? [TOP_MENU_PLACEHOLDER_TAB] : []),
       ...userCustodians.map((uc) => ({
         id: routes.teamHosts(uc.pid),
         label: `${uc.name} Management`,
@@ -149,17 +151,9 @@ export default function TopMenu() {
     ];
 
     return baseTabs;
-  }, [dismissed, isStandalone, openTDTooltip, user, userCustodians]);
+  }, [dismissed, isPending, isStandalone, openTDTooltip, user, userCustodians]);
 
-  const currentTabValue =
-    tabs.find((tab) => {
-      const matchPath = tab?.route ?? tab.href;
-      if (!matchPath) return false;
-
-      return pathname === matchPath || pathname.startsWith(matchPath + "/");
-    })?.id ??
-    tabs[0]?.id ??
-    0;
+  const currentTabValue = currentTopMenuTab(tabs, pathname);
 
   return (
     <>

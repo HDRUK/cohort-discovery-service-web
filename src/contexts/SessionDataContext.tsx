@@ -1,6 +1,12 @@
 "use client";
 
-import { createContext, ReactNode, use, useContext } from "react";
+import {
+  createContext,
+  ReactNode,
+  use,
+  useContext,
+  useDeferredValue,
+} from "react";
 import { Collection, CombinedUser, Custodian, Workgroup } from "@/types/api";
 
 export interface SessionData {
@@ -44,3 +50,19 @@ export const useSessionData = (): SessionData => {
 
 export const useSessionUser = (): CombinedUser | null =>
   useResolvedSessionData(useContext(SessionDataContext))?.user ?? null;
+
+const SESSION_PENDING = Symbol("session-pending");
+
+export const useSessionUserState = (): {
+  user: CombinedUser | null;
+  isPending: boolean;
+} => {
+  const source = useContext(SessionDataContext);
+  const deferredSource = useDeferredValue<
+    SessionDataSource | undefined | typeof SESSION_PENDING
+  >(source, source instanceof Promise ? SESSION_PENDING : source);
+  const isPending = deferredSource === SESSION_PENDING;
+  const sessionData = useResolvedSessionData(isPending ? null : deferredSource);
+
+  return { user: sessionData?.user ?? null, isPending };
+};

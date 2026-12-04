@@ -32,15 +32,35 @@ Soft navigations to a redirecting page are fine: the redirect arrives in the RSC
 
 On a hard load of any protected page the user sees, in order:
 
-1. **The static shell.** `HeaderBar` renders with no session, so it shows the *signed-out* header, `TopMenu` shows a 40px bar, and `main` holds `SkeletonFull`.
-2. **The session resolves.** The signed-in header and the top-menu tabs replace the fallbacks, and the page's own fallbacks replace `SkeletonFull`. On the dashboard that's an empty tab-bar box and `<Skeleton height={600} />`.
+1. **The static shell.** The header with its logo and a skeleton where the avatar and name go, and the top menu with the tabs that don't need the user (Cohort Discovery, Help, Term Directory) plus one skeleton tab where the custodian, My Account and Admin tabs will go. `main` holds `SkeletonFull`.
+2. **The session resolves.** The avatar, name and the user's tabs fill in where the skeletons were, and the page's own fallbacks replace `SkeletonFull`. On the dashboard that's an empty tab-bar box and `<Skeleton height={600} />`.
 3. **The page's data arrives.** Its content replaces those fallbacks.
 
-Steps 1 and 2 are two different skeleton shapes one after the other, and the header changes content rather than filling in. That reads as a flash even when it's quick. DP-1297 removes the second run through these steps; this first one is still there on every hard load.
+### App chrome doesn't suspend
 
-Ways to reduce it, cheapest first:
+The header and top menu used to suspend on the session promise. Each had a `<Suspense>` fallback in `AppShell`: a signed-out copy of the header and a single 40px bar. When the session resolved, React swapped the fallback for a new tree, so the whole header, logo `<img>` included, was thrown away and mounted again. That remount was the logo flash, and the signed-out fallback meant the user area changed content rather than filling in.
 
-- **A fallback should look like what replaces it.** Give `HeaderBar` a fallback with the same chrome and a skeleton only where the user's name and menu go, instead of the signed-out header. Make `TopMenu`'s fallback the same height as the tabs. Make page fallbacks match the loaded layout: the tab bar's height, the table's no-data state. `docs/CONVENTIONS/table-skeleton-layout.md` (DP-1264) does this for table rows.
+Chrome that needs session data now reads it with `useSessionUserState()` (`src/contexts/SessionDataContext.tsx`), which returns `{ user, isPending }` and never suspends. It passes the session promise through `useDeferredValue` with a pending marker as the initial value:
+
+- **On the server,** React returns the initial value (`react-dom-server` `useDeferredValue`), so the chrome renders into the static shell in its pending state.
+- **On the client,** React re-renders in the background with the real promise and keeps the pending UI while that render waits. It then updates the same tree in place, so the logo `<img>` is never remounted.
+- **After `router.refresh()`,** which creates a new session promise, the previous user stays on screen until the new one arrives, rather than dropping back to pending.
+
+The pending states:
+
+- **`HdrukHeaderBar`** passes `accountLoading={isPending}` to `@hdruk/ui`'s `Header`, which draws a 36px circle and a name bar where the avatar and name go.
+- **`DefaultHeaderBar`** draws the same shapes itself.
+- **`TopMenu`** adds `TOP_MENU_PLACEHOLDER_TAB` (`src/components/TopMenu/topMenuTabs.ts`), a `TabsShell` tab with `loading: true`, so its label is a skeleton. `currentTopMenuTab` selects it when the path belongs to a tab that hasn't loaded yet (`/admin`, `/custodian-admin/…`), so Cohort Discovery isn't highlighted and then dropped.
+
+Use `useSessionUserState()` for anything in the app chrome, which sits outside the page's Suspense boundaries. Page content keeps `useSessionData()`/`useSessionUser()` inside Suspense, with fallbacks shaped like the content.
+
+If the `hdruk-uk-theme` flag is off on the server, the header still changes from the HDR UK header to the default one once flags load. That's because flags reach `featureFlagsStore` from an effect in `ProtectedPage` (T5, DP-1103). The flag defaults to on, so this only shows when it's switched off.
+
+### What's left
+
+Steps 1 and 2 still show two different skeleton shapes in the page area, `SkeletonFull` and then the page's fallbacks. Ways to reduce that:
+
+- **A fallback should look like what replaces it.** Make page fallbacks match the loaded layout: the tab bar's height, the table's no-data state. `docs/CONVENTIONS/table-skeleton-layout.md` (DP-1264) does this for table rows. The section tab bars (dashboard, admin, custodian) are the next candidates.
 - **Fewer nested boundaries on a first load.** `SkeletonFull` exists because every page waits for `SessionGate`. A larger change would render `children` beside the gate rather than inside it, so a page's own shell shows straight away. The page's reads already call `requireSession()` themselves, and Laravel enforces access. The catch is that the 403, user-not-found and session-ended screens would have to replace the page from the client. This isn't planned; it's here as the option that removes step 1's generic skeleton.
 
 ## Skeletons on client navigation
