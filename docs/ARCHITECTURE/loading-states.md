@@ -32,8 +32,8 @@ Soft navigations to a redirecting page are fine: the redirect arrives in the RSC
 
 On a hard load of any protected page the user sees, in order:
 
-1. **The static shell.** The header with its logo and a skeleton where the avatar and name go, and the top menu with the tabs that don't need the user (Cohort Discovery, Help, Term Directory) plus one skeleton tab where the custodian, My Account and Admin tabs will go. `main` holds `SkeletonFull`.
-2. **The session resolves.** The avatar, name and the user's tabs fill in where the skeletons were, and the page's own fallbacks replace `SkeletonFull`. On the dashboard that's an empty tab-bar box and `<Skeleton height={600} />`.
+1. **The static shell.** The header with its logo and a skeleton where the avatar and name go, and the top menu with the tabs that don't need the user (Cohort Discovery, Help, Term Directory) plus one skeleton tab where the custodian, My Account and Admin tabs will go. `main` holds `PageLoader`, a white spinner that fades in after 300ms, so a fast load shows nothing there at all.
+2. **The session resolves.** The avatar, name and the user's tabs fill in where the skeletons were, and the page's own fallbacks replace `PageLoader`. On the dashboard that's an empty tab-bar box and `<Skeleton height={600} />`.
 3. **The page's data arrives.** Its content replaces those fallbacks.
 
 ### App chrome doesn't suspend
@@ -60,10 +60,10 @@ If the `hdruk-uk-theme` flag is off on the server, the header still changes from
 
 ### What's left
 
-Steps 1 and 2 still show two different skeleton shapes in the page area, `SkeletonFull` and then the page's fallbacks. Ways to reduce that:
+The gate's fallback is a spinner rather than a skeleton. One fallback stands in for every protected page before we know which page it is, so no skeleton shape would match. It used to be `SkeletonFull`, whose 11% black is invisible on `main`'s blue background, which left an empty blue area. The page's own fallbacks still follow it. Ways to make that hand-over smoother:
 
 - **A fallback should look like what replaces it.** Make page fallbacks match the loaded layout: the tab bar's height, the table's no-data state. `docs/CONVENTIONS/table-skeleton-layout.md` (DP-1264) does this for table rows. The section tab bars (dashboard, admin, custodian) are the next candidates.
-- **Fewer nested boundaries on a first load.** `SkeletonFull` exists because every page waits for `SessionGate`. A larger change would render `children` beside the gate rather than inside it, so a page's own shell shows straight away. The page's reads already call `requireSession()` themselves, and Laravel enforces access. The catch is that the 403, user-not-found and session-ended screens would have to replace the page from the client. This isn't planned; it's here as the option that removes step 1's generic skeleton.
+- **Fewer nested boundaries on a first load.** `PageLoader` exists because every page waits for `SessionGate`. A larger change would render `children` beside the gate rather than inside it, so a page's own shell shows straight away. The page's reads already call `requireSession()` themselves, and Laravel enforces access. The catch is that the 403, user-not-found and session-ended screens would have to replace the page from the client. This isn't planned; it's here as the option that removes step 1's generic loader.
 
 ## Skeletons on client navigation
 

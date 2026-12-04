@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import AppShell from "@/components/AppShell";
 import RootDocument from "@/components/RootDocument";
-import SkeletonFull from "@/components/SkeletonFull";
+import PageLoader from "@/components/PageLoader";
 import { ROOT_METADATA } from "@/config/metadata";
 import { SessionDataProvider } from "@/contexts/SessionDataContext";
 import { loadSession } from "@/server/loadSession";
@@ -21,7 +21,7 @@ export default function ProtectedLayout({
     <RootDocument>
       <SessionDataProvider value={session.then(({ data }) => data)}>
         <AppShell>
-          <Suspense fallback={<SkeletonFull />}>
+          <Suspense fallback={<PageLoader />}>
             <SessionGate session={session}>{children}</SessionGate>
           </Suspense>
         </AppShell>
