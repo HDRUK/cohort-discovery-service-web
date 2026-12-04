@@ -24,6 +24,7 @@ describe("Query Builder", () => {
   it("adds a rule group when the Add Group button is clicked", () => {
     cy.contains(/add.*group/i)
       .first()
+      .hydrated()
       .click();
     // RuleWrapper renders every node (rule, group, operator) with data-testid="sortable-rule"
     cy.get("[data-testid='sortable-rule']").should("have.length.at.least", 1);
@@ -32,7 +33,10 @@ describe("Query Builder", () => {
   it("can toggle the combinator between AND and OR", () => {
     // The AND/OR chip appears between two groups. Clicking "Add Group" a second time
     // inserts an operator node between the two groups.
-    cy.contains(/add.*group/i).first().click();
+    cy.contains(/add.*group/i)
+      .first()
+      .hydrated()
+      .click();
     cy.get("[data-testid='sortable-rule']", { timeout: 5000 }).should("exist");
     cy.contains(/add.*group/i).first().click();
     // AND/OR combinator is rendered as a MuiChip between the two groups
@@ -45,7 +49,9 @@ describe("Query Builder", () => {
 
   it("shows validation error when submitting an empty query", () => {
     // Clicking Run Query when no rules are present does not navigate away
-    cy.contains(/run query/i).click({ force: true });
+    cy.contains(/run query/i)
+      .hydrated()
+      .click({ force: true });
     cy.url().should("include", "/dashboard/new-query");
   });
 

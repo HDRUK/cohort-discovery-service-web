@@ -6,7 +6,7 @@
 import { routes } from "@/config/routes";
 
 const openDeleteDialog = () => {
-  cy.get('[data-testid="DeleteIcon"]').first().click();
+  cy.get('[data-testid="DeleteIcon"]').first().hydrated().click();
   cy.contains('[role="dialog"]', /delete collection/i).should("be.visible");
 };
 

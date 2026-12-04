@@ -16,12 +16,12 @@ describe("Create collection", () => {
   });
 
   it("opens the create collection form when the button is clicked", () => {
-    cy.contains("button", "Collection").first().click();
+    cy.contains("button", "Collection").first().hydrated().click();
     cy.contains(/name/i).should("be.visible");
   });
 
   it("shows required validation errors when submitting empty form", () => {
-    cy.contains("button", "Collection").first().click();
+    cy.contains("button", "Collection").first().hydrated().click();
     // Form opens – name input is required
     cy.get('input[name="collection.name"]', { timeout: 5000 }).should("exist");
     cy.contains("Internal Server Error").should("not.exist");
@@ -30,7 +30,7 @@ describe("Create collection", () => {
   it("submits the form and shows validation errors on empty submit", () => {
     // collection.name is disabled until a host is selected; clicking Create
     // with no selections should show validation errors, not a server error.
-    cy.contains("button", "Collection").first().click();
+    cy.contains("button", "Collection").first().hydrated().click();
     cy.get('input[name="collection.name"]', { timeout: 5000 }).should("exist");
     cy.contains("button", /^create$/i).first().click();
     cy.contains("Internal Server Error").should("not.exist");

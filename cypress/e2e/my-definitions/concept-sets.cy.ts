@@ -30,13 +30,17 @@ describe("Concept sets", () => {
   });
 
   it("opens the create concept set form", () => {
-    cy.contains("button", /definition/i).click();
+    cy.contains("button", /definition/i)
+      .hydrated()
+      .click();
     // Form appears with a Name field
     cy.get('input[name="name"]', { timeout: 5000 }).should("exist");
   });
 
   it("submits a new concept set with valid data", () => {
-    cy.contains("button", /definition/i).click();
+    cy.contains("button", /definition/i)
+      .hydrated()
+      .click();
     cy.get('input[name="name"]', { timeout: 5000 })
       .first()
       .type("New E2E Concept Set");
