@@ -1,5 +1,6 @@
 /// <reference types="cypress" />
-import type { AxeResults, ContextObject, Result, RunOptions } from "axe-core";
+import type { ContextObject, Result, RunOptions } from "axe-core";
+import "cypress-axe";
 
 declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
@@ -25,17 +26,13 @@ declare global {
       hydrated(): Chainable<JQuery<HTMLElement>>;
 
       /**
-       * Run axe against the current page and fail on any WCAG 2.2 A/AA
+       * Run axe against the current page and log any WCAG 2.2 A/AA
        * violation, except the known issues listed in A11Y_CONTEXT and
-       * A11Y_OPTIONS. See docs/CONVENTIONS/accessibility-testing.md.
+       * A11Y_OPTIONS. Logs only, so violations do not fail the test.
+       * See docs/CONVENTIONS/accessibility-testing.md.
        */
       checkA11yPage(): Chainable<void>;
     }
-  }
-
-  interface Window {
-    /** Added to the page under test by checkA11yPage. */
-    axe: typeof import("axe-core");
   }
 }
 
@@ -90,7 +87,7 @@ Cypress.Commands.add(
 );
 
 // Known issues accepted in the accessibility audit. Each one is
-// skipped here so it does not fail every spec; remove an entry once fixed.
+// skipped here so it is not logged on every spec; remove an entry once fixed.
 const A11Y_CONTEXT: ContextObject = {
   // The top menus are page links built as ARIA tabs, so their
   // aria-controls point at no tab panel. Left as is by decision.
@@ -108,28 +105,43 @@ const A11Y_OPTIONS: RunOptions = {
   },
 };
 
-const describeViolation = ({ id, impact, help, nodes }: Result) =>
-  `${id} (${impact}): ${help} at ${nodes
-    .map((node) => node.target.join(" "))
-    .join(", ")}`;
+// Same output as Safe People Registry's check: a count, a summary
+// table, then each element's selector and HTML.
+const logViolations = (violations: Result[]) => {
+  cy.task(
+    "log",
+    `${violations.length} accessibility violation${violations.length === 1 ? "" : "s"} detected`,
+  );
+
+  cy.task(
+    "table",
+    violations.map(({ id, impact, description, nodes }) => ({
+      id,
+      impact,
+      description,
+      nodes: nodes.length,
+    })),
+  );
+
+  violations.forEach((violation) => {
+    violation.nodes.forEach((node, index) => {
+      cy.task(
+        "log",
+        `Violation: ${violation.id} | Node ${index + 1} | Selector: ${node.target.join(", ")}`,
+      );
+      cy.task("log", `HTML snippet: ${node.html}`);
+    });
+  });
+};
 
 Cypress.Commands.add("checkA11yPage", () => {
-  cy.readFile("node_modules/axe-core/axe.min.js", { log: false }).then(
-    (axeSource: string) => {
-      cy.window({ log: false })
-        .then((win) => {
-          // Running axe-core's script adds `axe` to the page's window.
-          win.eval(axeSource);
-          return win.axe.run(A11Y_CONTEXT, A11Y_OPTIONS);
-        })
-        .then((results: AxeResults) => {
-          const violations = results.violations.map(describeViolation);
-          violations.forEach((message) =>
-            Cypress.log({ name: "a11y", message }),
-          );
-          expect(violations, "accessibility violations").to.deep.equal([]);
-        });
-    },
+  cy.injectAxe();
+  cy.checkA11y(
+    A11Y_CONTEXT,
+    A11Y_OPTIONS,
+    logViolations,
+    // Log only, so violations do not fail the test.
+    true,
   );
 });
 

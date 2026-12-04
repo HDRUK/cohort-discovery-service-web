@@ -93,6 +93,7 @@
     "baseline-browser-mapping": "^2.10.0",
     "browserslist": "^4.28.0",
     "cypress": "^16.4.0",
+    "cypress-axe": "^1.7.0",
     "diff": "^4.0.4",
     "eslint": "^9.39.2",
     "eslint-config-next": "^16.3.0",
@@ -111,7 +112,10 @@
   },
   "overrides": {
     "@types/react": "19.2.3",
-    "@types/react-dom": "19.2.3"
+    "@types/react-dom": "19.2.3",
+    "cypress-axe": {
+      "cypress": "$cypress"
+    }
   },
   "engines": {
     "node": ">=24.22.1"

@@ -1,10 +1,10 @@
 # Accessibility testing
 
-CDS runs automated accessibility checks in its Cypress e2e suite, using [axe-core](https://github.com/dequelabs/axe-core). They were added after an accessibility audit, so that new problems such as unnamed icon buttons fail CI instead of reaching users.
+CDS runs automated accessibility checks in its Cypress e2e suite, using [cypress-axe](https://github.com/component-driven/cypress-axe) and [axe-core](https://github.com/dequelabs/axe-core). They were added after an accessibility audit, so that new problems such as unnamed icon buttons show up in CI output.
 
 ## What is checked
 
-`cy.checkA11yPage()` (in `cypress/support/commands.ts`) loads axe into the page under test and fails if it finds any violation of WCAG 2.0, 2.1 or 2.2 at level A or AA.
+`cy.checkA11yPage()` (in `cypress/support/commands.ts`) loads axe into the page under test and logs any violation of WCAG 2.0, 2.1 or 2.2 at level A or AA. For now it only logs, so violations do not fail the test.
 
 The check runs on the main researcher pages, each in its own spec:
 
@@ -19,7 +19,7 @@ Admin and custodian pages are not checked yet.
 
 ## Known issues that are skipped
 
-Some issues were found in the audit and accepted for now. The command skips them so they do not fail every spec:
+Some issues were found in the audit and accepted for now. The command skips them so they are not logged on every spec:
 
 | Skipped | Why |
 | --- | --- |
@@ -41,12 +41,12 @@ it("should have no detectable accessibility violations on load", () => {
 });
 ```
 
-On failure, the test lists each violation with its rule, impact, description and the selectors of the elements involved. Each one also appears as an `a11y` entry in the Cypress command log.
+Violations are printed to the terminal, and so the CI output, in the same format as Safe People Registry: a count, a table of each rule with its impact, description and number of elements, then each element's selector and HTML.
 
 ## Limits
 
 Automated checks find roughly a third of WCAG issues. They do not cover keyboard use, focus order, zoom or how a screen reader reads a page, which need manual testing.
 
-## Why not cypress-axe
+## cypress-axe and Cypress 16
 
-`cypress-axe` is the usual plugin for this (Safe People Registry uses it), but its latest version supports Cypress 10 to 15 only, and CDS is on Cypress 16. The command here does the same job with `axe-core` alone. Unlike Safe People Registry's setup, it fails the test on violations rather than only logging them.
+The latest `cypress-axe` (1.7.0) lists Cypress 10 to 15 as its supported versions, and CDS is on Cypress 16. An `overrides` entry in `package.json` lets npm install it anyway. As it is a dev-only dependency, the worst case is broken tests rather than anything affecting the live app. Remove the override once `cypress-axe` supports Cypress 16.

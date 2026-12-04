@@ -22,6 +22,16 @@ export default defineConfig({
 
     setupNodeEvents(on) {
       on("task", {
+        /** Print to the terminal, so accessibility results show in CI output. */
+        log(message: string) {
+          console.log(message + "\n\n");
+          return null;
+        },
+        table(data: object[]) {
+          console.table(data);
+          return null;
+        },
+
         /**
          * Generate a JWT cookie value for a given role.
          * Mirrors the TokenUser shape expected by src/lib/auth.ts.
