@@ -14,10 +14,14 @@ export const rootSx: Sx = {
   overflow: "hidden",
 };
 
+// A fixed height stops a tab growing with its content; MUI's Tab is
+// border-box with `overflow: hidden`, so content taller than this is clipped.
 export const tabSx: Sx = {
   minWidth: 200,
-  minHeight: 20,
-  p: 1,
+  minHeight: TAB_BAR_HEIGHT,
+  height: TAB_BAR_HEIGHT,
+  px: 1,
+  py: 0,
 };
 
 export const tabHeaderSx: Sx = {
@@ -33,8 +37,11 @@ export const tabContentSx: Sx = {
   minHeight: 0,
 };
 
+// MUI's Tabs root defaults to `minHeight: 48`.
 export const tabListSx: Sx = {
   width: "100%",
+  minHeight: TAB_BAR_HEIGHT,
+  height: TAB_BAR_HEIGHT,
   "& .MuiTabs-indicator": {
     top: 0,
     bottom: "auto",
