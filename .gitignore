@@ -24,3 +24,5 @@ cypress/reports
 *.tsbuildinfo
 
 prs
+
+.claudeignore
