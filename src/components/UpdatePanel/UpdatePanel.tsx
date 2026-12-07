@@ -129,6 +129,7 @@ export const UpdatePanel = ({
                     expandedRight ? "save-panel-toggle" : "edit-panel-toggle"
                   }
                   component="div"
+                  aria-label={expandedRight ? `Save ${label}` : `Edit ${label}`}
                   sx={{
                     borderRadius: 10,
                     p: 1,

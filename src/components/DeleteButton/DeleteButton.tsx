@@ -6,7 +6,7 @@ export interface DeleteButtonProps extends IconButtonProps {
   onClick: () => void;
 }
 const DeleteButton = ({ children, ...props }: DeleteButtonProps) => (
-  <IconButton {...props}>
+  <IconButton aria-label="Delete" {...props}>
     <DeleteIcon data-testid="DeleteIcon" />
     {children}
   </IconButton>

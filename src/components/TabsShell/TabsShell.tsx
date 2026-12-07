@@ -203,7 +203,9 @@ export default function TabsShell({
 
         {children && (
           <Box sx={mergeSx(defaultTabContentSx, tabContentSx)}>
-            <Box sx={tabPanelSx}>{children}</Box>
+            <TabPanel value={properValue} sx={tabPanelSx}>
+              {children}
+            </TabPanel>
           </Box>
         )}
 

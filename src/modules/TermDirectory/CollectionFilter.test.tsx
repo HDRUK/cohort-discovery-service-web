@@ -49,7 +49,7 @@ const renderComponent = () =>
   );
 
 const openPopover = async () =>
-  userEvent.click(screen.getByRole("button", { name: "Filter by collection" }));
+  userEvent.click(screen.getByRole("button", { name: /^Filter by collection/ }));
 
 describe("CollectionFilter", () => {
   beforeEach(() => {

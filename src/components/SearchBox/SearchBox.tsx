@@ -207,7 +207,6 @@ const SearchBox = ({
   return (
     <Box
       sx={getContainerSx(collapsible, expanded, expandedWidth, collapsedWidth)}
-      aria-expanded={expanded}
     >
       <Grid
         container
@@ -303,6 +302,7 @@ const SearchBox = ({
                         type="button"
                         disabled={searchActionDisabled}
                         onClick={handleIconClick}
+                        aria-expanded={collapsible ? expanded : undefined}
                         aria-label={
                           collapsible
                             ? expanded

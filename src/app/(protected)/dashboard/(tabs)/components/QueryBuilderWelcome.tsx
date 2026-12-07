@@ -10,7 +10,11 @@ const QueryBuilderWelcome = ({ onClose }: { onClose: () => void }) => {
     ...baseComponents,
     Title: (props: TitleProps) => <Title size="large" {...props} />,
     Close: () => (
-      <IconButton sx={{ ml: "auto" }} onClick={onClose}>
+      <IconButton
+        aria-label="Close welcome message"
+        sx={{ ml: "auto" }}
+        onClick={onClose}
+      >
         <CloseIcon />
       </IconButton>
     ),

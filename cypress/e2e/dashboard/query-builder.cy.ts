@@ -17,6 +17,11 @@ describe("Query Builder", () => {
     cy.contains(/new query/i).should("be.visible");
   });
 
+  it("should have no detectable accessibility violations on load", () => {
+    cy.contains(/add.*group/i).should("be.visible");
+    cy.checkA11yPage();
+  });
+
   it("shows Add Rule Group button", () => {
     cy.contains(/add.*group/i).should("be.visible");
   });
