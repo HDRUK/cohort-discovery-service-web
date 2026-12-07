@@ -1,0 +1,8 @@
+node_modules/
+.next/
+coverage/
+.jest-cache/
+package-lock.json
+tsconfig.tsbuildinfo
+debug-storybook.log
+.env
