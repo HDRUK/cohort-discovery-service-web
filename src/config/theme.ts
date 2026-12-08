@@ -157,6 +157,10 @@ const baseThemeOptions: ThemeOptions = {
           "&.Mui-selected": {
             backgroundColor: theme.palette.background.default,
           },
+          // Tab bars clip anything outside the tab, so draw the focus outline inside it
+          "&.Mui-focusVisible": {
+            outlineOffset: -4,
+          },
         }),
       },
     },
