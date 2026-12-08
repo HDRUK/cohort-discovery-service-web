@@ -82,6 +82,10 @@ const DefaultHeaderBar = () => {
         backgroundColor: theme.palette.secondary.main,
         color: theme.palette.secondary.contrastText,
         border: 0,
+        // The usual focus outline is secondary.main, the same as this bar (the second selector outranks IconButton's own :focus-visible outline)
+        "& .Mui-focusVisible, & .Mui-focusVisible:focus-visible": {
+          outlineColor: theme.palette.secondary.contrastText,
+        },
       })}
     >
       <Toolbar sx={{ justifyContent: "space-between" }}>
