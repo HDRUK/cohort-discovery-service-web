@@ -144,6 +144,7 @@ const RuleWrapper = ({
 
   const [showHandle, setShowHandle] = useState(false);
   const [showDelete, setShowDelete] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
 
   const handleOnSelect = useCallback(
     (e: React.MouseEvent) => {
@@ -269,12 +270,18 @@ const RuleWrapper = ({
       style={style}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
+      // Keyboard users can't hover, so focus inside the block shows its buttons too
+      onFocus={() => setHasFocus(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setHasFocus(false);
+      }}
       sx={containerSx(isSelected && !effectiveIsDragging)}
     >
       <Box sx={headerRowSx}>
         <Collapse
           in={
-            draggable && (showHandle || isInDragOverlay || effectiveIsDragging)
+            draggable &&
+            (showHandle || hasFocus || isInDragOverlay || effectiveIsDragging)
           }
           orientation="horizontal"
           collapsedSize={0}
@@ -284,7 +291,7 @@ const RuleWrapper = ({
           <Fade
             in={
               draggable &&
-              (showHandle || isInDragOverlay || effectiveIsDragging)
+              (showHandle || hasFocus || isInDragOverlay || effectiveIsDragging)
             }
           >
             <IconButton
@@ -316,6 +323,12 @@ const RuleWrapper = ({
             data-draggable="true"
             component="div"
             data-testid="clickable-card"
+            // Operators have nothing focusable inside, so the card itself is the keyboard stop
+            {...(isOperatorNode && {
+              tabIndex: 0,
+              role: "group",
+              "aria-label": nodeName,
+            })}
             sx={mergeSx(
               cardSx(isSelected, valid, isHighlighted),
               isOperatorNode
@@ -343,13 +356,21 @@ const RuleWrapper = ({
 
         {isOperatorNode && (
           <Collapse
-            in={showHandle || isInDragOverlay || effectiveIsDragging}
+            in={
+              showHandle || hasFocus || isInDragOverlay || effectiveIsDragging
+            }
             orientation="horizontal"
             collapsedSize={0}
             unmountOnExit
             sx={{ display: "flex", alignItems: "center" }}
           >
-            <IconButton aria-label="Drag" size="small" sx={{ opacity: 0 }}>
+            {/* Invisible spacer that balances the drag handle, so it's hidden from keyboards and screen readers */}
+            <IconButton
+              size="small"
+              tabIndex={-1}
+              aria-hidden
+              sx={{ opacity: 0 }}
+            >
               <DragIndicator
                 fontSize="small"
                 sx={dragIconSx(effectiveIsDragging)}
@@ -358,18 +379,16 @@ const RuleWrapper = ({
           </Collapse>
         )}
         <Collapse
-          in={showDelete || isInDragOverlay}
+          in={showDelete || hasFocus || isInDragOverlay}
           orientation="horizontal"
           collapsedSize={0}
           unmountOnExit
           sx={{ display: "flex", alignItems: "center" }}
         >
-          <Fade in={showDelete || isInDragOverlay}>
+          <Fade in={showDelete || hasFocus || isInDragOverlay}>
             <IconButton
               aria-label="Delete"
               size="small"
-              {...attributes}
-              {...listeners}
               sx={deleteButtonSx}
               onClick={handleDelete}
             >
