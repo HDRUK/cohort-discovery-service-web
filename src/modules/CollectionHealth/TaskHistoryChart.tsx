@@ -254,6 +254,8 @@ const TaskHistoryChart = ({
           >
             <LineChart
               height={CHART_HEIGHT}
+              // Chrome makes the chart focusable by accident (the chart library adds a blur listener), so skip it
+              tabIndex={-1}
               xAxis={[{ ...sharedXAxis }]}
               yAxis={[{ label: "runs in flight", min: 0, width: Y_AXIS_WIDTH }]}
               onMarkClick={handleMarkClick}
@@ -274,6 +276,7 @@ const TaskHistoryChart = ({
 
             <LineChart
               height={CHART_HEIGHT}
+              tabIndex={-1}
               xAxis={[{ ...sharedXAxis }]}
               yAxis={[{ label: "seconds", min: 0, width: Y_AXIS_WIDTH }]}
               onMarkClick={handleMarkClick}

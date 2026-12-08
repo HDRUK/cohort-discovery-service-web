@@ -155,6 +155,8 @@ const PingHistoryChart = ({
         <>
           <LineChart
             height={CHART_HEIGHT}
+            // Chrome makes the chart focusable by accident (the chart library adds a blur listener), so skip it
+            tabIndex={-1}
             xAxis={[
               {
                 scaleType: "point",

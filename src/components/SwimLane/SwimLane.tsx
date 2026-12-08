@@ -138,6 +138,8 @@ const SwimLane = ({
           })}
           {...rest}
           size={size}
+          // A collapsed lane is still rendered, so keep its controls out of the Tab order
+          inert={size === 0}
         >
           {topSlot && (
             <Paper
