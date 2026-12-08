@@ -16,6 +16,14 @@ So `src/config/theme.ts` adds CDS's own outline, `focusOutline(theme)`: `2px sol
 
 Outlined text fields and selects already show focus through their border, so they don't get the outline.
 
+### On blue backgrounds
+
+The outline is `secondary.main`, so it disappears on anything filled with that blue. The standalone header bar (`DefaultHeaderBar`) and the selected top menu tab (`TopMenuTabs`) switch it to `secondary.contrastText` (white). Do the same for any new control on a `secondary.main` background.
+
+### Tabs
+
+Tab bars are a fixed height and MUI's `Tabs` scroller hides overflow, so an outline outside a tab loses its top and bottom. `MuiTab` in the theme draws it inside the tab instead (`outlineOffset: -4`).
+
 ### Why not turn the ripple back on
 
 Turning the ripple back on would also bring back the click animation on every button, tab and menu item. `@hdruk/ui` turned it off for all products, so that's a design decision rather than an accessibility fix. MUI's focus ripple is also a faint, semi-transparent tint, which is unlikely to meet the 3:1 contrast that focus indicators need (WCAG 1.4.11), and it's an animation that doesn't respect reduced motion settings. A solid outline passes clearly, and it matches `@hdruk/ui`'s own focus style (also an outline) and the one CDS already used on contained and icon buttons.
