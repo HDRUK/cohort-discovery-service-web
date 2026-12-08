@@ -63,6 +63,8 @@ export const HierarchyItem = ({
       id: node.id,
       groupId,
     },
+    // Only mouse dragging is set up here, so the wrapper isn't a tab stop
+    attributes: { tabIndex: -1 },
   });
 
   const style = {
@@ -157,14 +159,7 @@ export const HierarchyItem = ({
 
   if (!isGroup) {
     return (
-      <div
-        ref={setNodeRef}
-        style={style}
-        {...attributes}
-        {...listeners}
-        // Only mouse dragging is set up here, so the wrapper isn't a tab stop
-        tabIndex={-1}
-      >
+      <div ref={setNodeRef} style={style} {...attributes} {...listeners}>
         <ListItem disablePadding disableGutters sx={{ pl: depth }}>
           {content}
         </ListItem>
@@ -179,14 +174,7 @@ export const HierarchyItem = ({
   );
 
   return (
-    <div
-      ref={setNodeRef}
-      style={style}
-      {...attributes}
-      {...listeners}
-      // Only mouse dragging is set up here, so the wrapper isn't a tab stop
-      tabIndex={-1}
-    >
+    <div ref={setNodeRef} style={style} {...attributes} {...listeners}>
       <ActionMenuSection
         id={`rule-${node.id}`}
         summary={content}
