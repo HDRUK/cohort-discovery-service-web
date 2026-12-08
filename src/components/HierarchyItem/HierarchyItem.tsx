@@ -126,6 +126,8 @@ export const HierarchyItem = ({
     >
       <SquareRadio
         size="medium"
+        // The row selects the item too, so the radio isn't a separate tab stop
+        tabIndex={-1}
         checked={selected[node.id] || false}
         onClick={toggleCheckbox}
         onPointerDown={(e) => e.stopPropagation()}
@@ -155,7 +157,14 @@ export const HierarchyItem = ({
 
   if (!isGroup) {
     return (
-      <div ref={setNodeRef} style={style} {...attributes} {...listeners}>
+      <div
+        ref={setNodeRef}
+        style={style}
+        {...attributes}
+        {...listeners}
+        // Only mouse dragging is set up here, so the wrapper isn't a tab stop
+        tabIndex={-1}
+      >
         <ListItem disablePadding disableGutters sx={{ pl: depth }}>
           {content}
         </ListItem>
@@ -170,7 +179,14 @@ export const HierarchyItem = ({
   );
 
   return (
-    <div ref={setNodeRef} style={style} {...attributes} {...listeners}>
+    <div
+      ref={setNodeRef}
+      style={style}
+      {...attributes}
+      {...listeners}
+      // Only mouse dragging is set up here, so the wrapper isn't a tab stop
+      tabIndex={-1}
+    >
       <ActionMenuSection
         id={`rule-${node.id}`}
         summary={content}

@@ -1,5 +1,6 @@
 import "@testing-library/jest-dom";
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { Hierarchy } from "./Hierarchy";
 
 import MockCohortDiscoveryServiceStore from "@/store/MockCohortDiscoveryServiceStore";
@@ -108,5 +109,23 @@ describe("QueryBuilder", () => {
       const icon = within(row!).queryByTestId("ErrorIcon");
       expect(icon).toBeInTheDocument();
     });
+  });
+
+  // Each item used to take three Tab presses (drag wrapper, row, radio), and only the row is useful from a keyboard
+  it("gives each item one tab stop, on its row", async () => {
+    const user = userEvent.setup();
+    renderComponent();
+
+    const stops: HTMLElement[] = [];
+    for (let i = 0; i < 12; i++) {
+      await user.tab();
+      if (document.activeElement === document.body) break;
+      stops.push(document.activeElement as HTMLElement);
+    }
+
+    expect(stops).toHaveLength(3);
+    for (const stop of stops) {
+      expect(stop).toHaveClass("MuiListItemButton-root");
+    }
   });
 });
