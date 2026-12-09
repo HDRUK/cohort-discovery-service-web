@@ -164,6 +164,16 @@ const baseThemeOptions: ThemeOptions = {
         }),
       },
     },
+    MuiTableCell: {
+      styleOverrides: {
+        // Table cells hide overflow, so draw a focused checkbox's outline inside its padding
+        root: {
+          "& .MuiCheckbox-root.Mui-focusVisible": {
+            outlineOffset: -4,
+          },
+        },
+      },
+    },
     MuiFormLabel: {
       styleOverrides: {
         asterisk: ({ theme }) => ({

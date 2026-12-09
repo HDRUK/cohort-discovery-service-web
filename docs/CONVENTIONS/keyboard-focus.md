@@ -22,7 +22,7 @@ The outline is `secondary.main`, so it disappears on anything filled with that b
 
 ### Tabs
 
-Tab bars are a fixed height and MUI's `Tabs` scroller hides overflow, so an outline outside a tab loses its top and bottom. `MuiTab` in the theme draws it inside the tab instead (`outlineOffset: -4`).
+Tab bars are a fixed height and MUI's `Tabs` scroller hides overflow, so an outline outside a tab loses its top and bottom. `MuiTab` in the theme draws it inside the tab instead (`outlineOffset: -4`). Table cells hide overflow too, so `MuiTableCell` does the same for checkboxes in tables, inside their padding.
 
 ### Why not turn the ripple back on
 
