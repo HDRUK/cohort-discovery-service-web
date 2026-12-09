@@ -111,7 +111,6 @@ describe("QueryBuilder", () => {
     });
   });
 
-  // Each item used to take three Tab presses (drag wrapper, row, radio), and only the row is useful from a keyboard
   it("gives each item one tab stop, on its row", async () => {
     const user = userEvent.setup();
     renderComponent();

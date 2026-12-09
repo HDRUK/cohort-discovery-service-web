@@ -145,7 +145,6 @@ describe("QueryBuilder", () => {
     });
   });
 
-  // Keyboard users press Enter or Space on a button, so Delete must not treat those as the start of a drag
   it.each([
     ["clicked", null],
     ["Enter is pressed", "{Enter}"],
@@ -184,7 +183,6 @@ describe("QueryBuilder", () => {
     },
   );
 
-  // Keyboard users can't hover, so a block's Drag and Delete buttons also need to appear while focus is inside it
   it("shows a rule's and its group's buttons while focus is inside the rule", async () => {
     const user = userEvent.setup();
     renderComponent();

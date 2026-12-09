@@ -254,7 +254,7 @@ const TaskHistoryChart = ({
           >
             <LineChart
               height={CHART_HEIGHT}
-              // Chrome makes the chart focusable by accident (the chart library adds a blur listener), so skip it
+              // MUI X's blur listener makes the chart focusable in Chrome
               tabIndex={-1}
               xAxis={[{ ...sharedXAxis }]}
               yAxis={[{ label: "runs in flight", min: 0, width: Y_AXIS_WIDTH }]}

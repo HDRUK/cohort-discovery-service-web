@@ -270,7 +270,6 @@ const RuleWrapper = ({
       style={style}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      // Keyboard users can't hover, so focus inside the block shows its buttons too
       onFocus={() => setHasFocus(true)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setHasFocus(false);
@@ -323,7 +322,7 @@ const RuleWrapper = ({
             data-draggable="true"
             component="div"
             data-testid="clickable-card"
-            // Operators have nothing focusable inside, so the card itself is the keyboard stop
+            // Operators have nothing focusable inside
             {...(isOperatorNode && {
               tabIndex: 0,
               role: "group",
@@ -364,7 +363,7 @@ const RuleWrapper = ({
             unmountOnExit
             sx={{ display: "flex", alignItems: "center" }}
           >
-            {/* Invisible spacer that balances the drag handle, so it's hidden from keyboards and screen readers */}
+            {/* Layout spacer only */}
             <IconButton
               size="small"
               tabIndex={-1}

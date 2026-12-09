@@ -1,7 +1,6 @@
 import { getContrastRatio } from "@mui/material/styles";
 import { siteTheme } from "../theme";
 
-// WCAG 2.2 AA minimums: text (1.4.3) and icons (1.4.11)
 const AA_TEXT_CONTRAST = 4.5;
 const AA_NON_TEXT_CONTRAST = 3;
 
@@ -21,7 +20,6 @@ describe("theme colour contrast", () => {
     }
   });
 
-  // Success chips, switches and buttons put white text on these
   it.each([
     ["success.main", palette.success.main],
     ["success.dark", palette.success.dark],

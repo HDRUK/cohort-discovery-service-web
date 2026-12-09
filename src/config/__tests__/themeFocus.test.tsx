@@ -14,7 +14,6 @@ import { siteTheme } from "../theme";
 
 const focusOutline = `2px solid ${siteTheme.palette.secondary.main}`;
 
-// Keyboard users need to see where they are (WCAG 2.4.7), and the theme turns off MUI's ripple, which was these controls' only focus cue
 describe("keyboard focus outline", () => {
   it.each([
     [
@@ -63,7 +62,7 @@ describe("keyboard focus outline", () => {
 
     await userEvent.tab();
 
-    // The input is invisible, so the outline goes on the button wrapped around it
+    // The outline is on the wrapper, not the hidden input
     const input = screen.getByRole(role);
     expect(input).toHaveFocus();
     expect(input.parentElement).toHaveStyle({ outline: focusOutline });

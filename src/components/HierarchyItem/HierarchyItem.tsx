@@ -63,7 +63,7 @@ export const HierarchyItem = ({
       id: node.id,
       groupId,
     },
-    // Only mouse dragging is set up here, so the wrapper isn't a tab stop
+    // No keyboard sensor here, so not a tab stop
     attributes: { tabIndex: -1 },
   });
 
@@ -128,7 +128,7 @@ export const HierarchyItem = ({
     >
       <SquareRadio
         size="medium"
-        // The row selects the item too, so the radio isn't a separate tab stop
+        // The row already selects the item
         tabIndex={-1}
         checked={selected[node.id] || false}
         onClick={toggleCheckbox}

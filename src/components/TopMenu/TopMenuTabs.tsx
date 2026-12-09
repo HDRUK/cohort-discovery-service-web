@@ -181,7 +181,6 @@ export default function TopMenuTabs({ pathname }: TopMenuTabsProps) {
             "& .MuiSkeleton-root": {
               bgcolor: alpha(theme.palette.secondary.contrastText, 0.3),
             },
-            // The selected tab is secondary.main, the same as the usual focus outline
             "&.Mui-focusVisible": {
               outlineColor: theme.palette.secondary.contrastText,
             },

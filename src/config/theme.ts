@@ -10,7 +10,6 @@ import { deepmerge } from "@mui/utils";
 import { createHdrukTheme } from "@hdruk/ui/theme";
 import brandingTheme from "@branding/theme";
 
-// Keyboard focus outline, as the ripple that MUI uses for focus is turned off
 export const focusOutline = (theme: Theme) => ({
   outline: `2px solid ${theme.palette.secondary.main}`,
   outlineOffset: 2,
@@ -157,7 +156,7 @@ const baseThemeOptions: ThemeOptions = {
           "&.Mui-selected": {
             backgroundColor: theme.palette.background.default,
           },
-          // Tab bars clip anything outside the tab, so draw the focus outline inside it
+          // Tab bars clip outlines outside the tab
           "&.Mui-focusVisible": {
             outlineOffset: -4,
           },
@@ -166,7 +165,7 @@ const baseThemeOptions: ThemeOptions = {
     },
     MuiTableCell: {
       styleOverrides: {
-        // Table cells hide overflow, so draw a focused checkbox's outline inside its padding
+        // Table cells clip outlines outside the checkbox
         root: {
           "& .MuiCheckbox-root.Mui-focusVisible": {
             outlineOffset: -4,
@@ -524,7 +523,6 @@ const baseThemeOptions: ThemeOptions = {
     },
     MuiSelect: {
       styleOverrides: {
-        // Borderless, like the table "Rows per page" select, so focus needs an outline
         standard: ({ theme }) => ({
           "&:focus-visible": focusOutline(theme),
         }),
@@ -542,7 +540,6 @@ const baseThemeOptions: ThemeOptions = {
           fontWeight: undefined,
           lineHeight: undefined,
           "&.Mui-focusVisible": undefined,
-          // Chips that only show a tooltip are focusable without being buttons
           "&:focus-visible": focusOutline(theme),
           "&.Mui-disabled": undefined,
         }),
