@@ -20,7 +20,7 @@ Outlined text fields and selects already show focus through their border, so the
 
 The outline is `secondary.main`, so it disappears on anything filled with that blue. The standalone header bar (`DefaultHeaderBar`) and the selected top menu tab (`TopMenuTabs`) switch it to `secondary.contrastText` (white). Do the same for any new control on a `secondary.main` background.
 
-### Tabs
+### Where the outline gets clipped
 
 Tab bars are a fixed height and MUI's `Tabs` scroller hides overflow, so an outline outside a tab loses its top and bottom. `MuiTab` in the theme draws it inside the tab instead (`outlineOffset: -4`). Table cells hide overflow too, so `MuiTableCell` does the same for checkboxes in tables, inside their padding. Query Structure rows (`HierarchyItem`) touch each other, so a selected row's background covered the outline of the focused row above it. They draw it inside the row too.
 
@@ -43,6 +43,8 @@ A control that only appears on mouse hover can't be reached with Tab. If it's on
 Show it when focus is inside its block too. `RuleWrapper` does this for the drag and delete buttons: `onFocus` and `onBlur` on the block set `hasFocus`, which shows the buttons alongside the hover state. Focus events bubble, so a group's buttons also appear while focus is in one of its rules, which is how groups are reached.
 
 Only keyboard focus counts. A click also focuses whatever was clicked, and focus stays there after the mouse leaves, so mouse users would see the buttons stuck open. `onPointerDown` sets a ref that is cleared on the next tick, and `onFocus` ignores focus that arrives while it's set. Mouse users get the hover-only behaviour, and keyboard users get buttons that stay visible while focus is inside the block. `:focus-visible` can't be used for this check, because browsers treat a clicked text input as focus-visible.
+
+The check only covers focus that follows straight after a press. Focus that arrives later still counts as keyboard focus, such as the right-click menu handing focus back to the block once its closing animation ends. That's hidden for now, as the buttons already stay open after the right-click menu because the menu stops `onMouseLeave` from firing. If that's fixed, track the last input type across the page instead (a `pointerdown` or `keydown` listener on `document`), so focus that arrives later after a click is ignored too.
 
 The block needs something focusable inside it for this to work. Rules have the term search or their concept, but AND/OR blocks have nothing, so their card is a tab stop itself (`tabIndex={0}`, `role="group"` and the block's name as `aria-label`).
 
