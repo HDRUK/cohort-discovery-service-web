@@ -42,6 +42,8 @@ A control that only appears on mouse hover can't be reached with Tab. If it's on
 
 Show it when focus is inside its block too. `RuleWrapper` does this for the drag and delete buttons: `onFocus` and `onBlur` on the block set `hasFocus`, which shows the buttons alongside the hover state. Focus events bubble, so a group's buttons also appear while focus is in one of its rules, which is how groups are reached.
 
+Only keyboard focus counts. A click also focuses whatever was clicked, and focus stays there after the mouse leaves, so mouse users would see the buttons stuck open. `onPointerDown` sets a ref that is cleared on the next tick, and `onFocus` ignores focus that arrives while it's set. Mouse users get the hover-only behaviour, and keyboard users get buttons that stay visible while focus is inside the block. `:focus-visible` can't be used for this check, because browsers treat a clicked text input as focus-visible.
+
 The block needs something focusable inside it for this to work. Rules have the term search or their concept, but AND/OR blocks have nothing, so their card is a tab stop itself (`tabIndex={0}`, `role="group"` and the block's name as `aria-label`).
 
 ## Drag handles and other buttons

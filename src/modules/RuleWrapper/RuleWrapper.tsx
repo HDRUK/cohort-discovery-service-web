@@ -10,7 +10,7 @@ import {
   Fade,
   Divider,
 } from "@mui/material";
-import { ReactNode, useCallback, useMemo, useState } from "react";
+import { ReactNode, useCallback, useMemo, useRef, useState } from "react";
 import useSortable from "@/hooks/useSortable";
 import { useCohortBuilderContext } from "@/providers/CohortBuilderProvider";
 import useIsInDragOverlay from "@/hooks/useIsInDragOverlay";
@@ -145,6 +145,7 @@ const RuleWrapper = ({
   const [showHandle, setShowHandle] = useState(false);
   const [showDelete, setShowDelete] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
+  const isPointerPressRef = useRef(false);
 
   const handleOnSelect = useCallback(
     (e: React.MouseEvent) => {
@@ -270,7 +271,13 @@ const RuleWrapper = ({
       style={style}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      onFocus={() => setHasFocus(true)}
+      // Clicking a block also focuses it, so this pointer press check ensures the drag handle/close button disappear after the mouse leaves,
+      // so that only keyboard focus has the persistently showing buttons
+      onPointerDown={() => {
+        isPointerPressRef.current = true;
+        setTimeout(() => (isPointerPressRef.current = false));
+      }}
+      onFocus={() => setHasFocus(!isPointerPressRef.current)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setHasFocus(false);
       }}

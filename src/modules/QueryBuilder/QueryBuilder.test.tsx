@@ -79,7 +79,11 @@ describe("QueryBuilder", () => {
     const rendered = render(
       <MockCohortDiscoveryServiceStore
         overrides={{
-          queryBuilder: { queryBuilderJson: query, setQueryBuilderJson },
+          queryBuilder: {
+            queryBuilderJson: query,
+            setQueryBuilderJson,
+            selectNodeWithModifiers: jest.fn(),
+          },
         }}
       >
         <QueryBuilder />
@@ -225,6 +229,27 @@ describe("QueryBuilder", () => {
     ) as HTMLElement;
     expect(within(wrapper).getByLabelText("Drag")).toBeInTheDocument();
     expect(within(wrapper).getByLabelText("Delete")).toBeInTheDocument();
+  });
+
+  it("hides a block's buttons when the mouse leaves, even after clicking into it", async () => {
+    const user = userEvent.setup();
+    renderComponent();
+
+    const operator = screen
+      .getByText("OR")
+      .closest('[data-testid="clickable-card"]') as HTMLElement;
+    const wrapper = operator.closest(
+      '[data-testid="sortable-rule"]',
+    ) as HTMLElement;
+
+    await user.click(operator);
+    expect(wrapper).toContainElement(document.activeElement as HTMLElement);
+
+    await user.unhover(wrapper);
+
+    await waitFor(() =>
+      expect(within(wrapper).queryAllByLabelText("Delete")).toHaveLength(0),
+    );
   });
 
   it("moves the selected rule to the bottom after drag-and-drop", async () => {
