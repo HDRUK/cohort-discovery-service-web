@@ -62,7 +62,7 @@ describe("keyboard focus outline", () => {
 
     await userEvent.tab();
 
-    // The outline is on the wrapper, not the hidden input
+    // The real input is invisible, so the outline is drawn on the wrapper around it
     const input = screen.getByRole(role);
     expect(input).toHaveFocus();
     expect(input.parentElement).toHaveStyle({ outline: focusOutline });

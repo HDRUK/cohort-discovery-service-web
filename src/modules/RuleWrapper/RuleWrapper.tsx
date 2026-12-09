@@ -322,7 +322,8 @@ const RuleWrapper = ({
             data-draggable="true"
             component="div"
             data-testid="clickable-card"
-            // Operators have nothing focusable inside
+            // AND/OR cards have nothing focusable inside, so keyboard users couldn't reach them or their drag and delete buttons.
+            // Making the card itself a tab stop gives focus somewhere to land, which then shows the buttons
             {...(isOperatorNode && {
               tabIndex: 0,
               role: "group",
@@ -363,7 +364,7 @@ const RuleWrapper = ({
             unmountOnExit
             sx={{ display: "flex", alignItems: "center" }}
           >
-            {/* Layout spacer only */}
+            {/* Invisible spacer that balances the drag handle. Now that it also shows on focus, it would be a hidden tab stop, so it's kept out of the Tab order and from screen readers */}
             <IconButton
               size="small"
               tabIndex={-1}

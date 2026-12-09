@@ -156,7 +156,8 @@ const baseThemeOptions: ThemeOptions = {
           "&.Mui-selected": {
             backgroundColor: theme.palette.background.default,
           },
-          // Tab bars clip outlines outside the tab
+          // Tab bars hide anything outside a tab, so focus outlines were getting cut off at the top and bottom.
+          // The negative offset draws the outline inside the tab instead
           "&.Mui-focusVisible": {
             outlineOffset: -4,
           },
@@ -165,7 +166,8 @@ const baseThemeOptions: ThemeOptions = {
     },
     MuiTableCell: {
       styleOverrides: {
-        // Table cells clip outlines outside the checkbox
+        // Table cells hide overflow, so a focused checkbox's outline was getting cut off at the cell edge.
+        // The negative offset draws it inside the checkbox's padding instead
         root: {
           "& .MuiCheckbox-root.Mui-focusVisible": {
             outlineOffset: -4,

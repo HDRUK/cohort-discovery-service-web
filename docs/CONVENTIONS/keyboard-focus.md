@@ -53,7 +53,7 @@ Keyboard dragging works on the handle: Space to pick up, arrow keys to move, Spa
 ## Things that are focusable by accident
 
 - **Collapsed panels.** A `SwimLane` with `size={0}` is still rendered, so its controls stayed in the Tab order while invisible. `SwimLane` is now `inert` while collapsed.
-- **Charts.** MUI X charts attach a `blur` listener to the chart's `<svg>`, and Chrome makes an `<svg>` with focus listeners focusable. The collection health charts pass `tabIndex={-1}`, as their values are already shown as text. If a chart ever needs keyboard access, turn on `enableKeyboardNavigation` and give it a `title` instead.
+- **Charts.** MUI X charts attach a `blur` listener to the chart's `<svg>`, and Chrome makes an `<svg>` with focus listeners focusable. The collection health charts pass `tabIndex={-1}`, as they can't be used with a keyboard (keyboard navigation isn't turned on) and their totals are summarised in text below them. If a chart ever needs keyboard access, turn on `enableKeyboardNavigation` and give it a `title` instead.
 - **dnd-kit wrappers.** dnd-kit's `attributes` give the element `tabIndex="0"` and `role="button"`, so it's a tab stop even when its `DndContext` has no `KeyboardSensor` and the keyboard can't drag it. The Query Structure (`HierarchyItem`) only drags with a mouse, so its wrapper sets `tabIndex={-1}`. Its radio does too, as the row selects the item as well, leaving one stop per item.
 - **Scroll containers.** Chrome makes a scrollable element focusable when nothing inside it is. If an empty or zero-size scroll area becomes a tab stop, take it out of the layout or make it `inert`.
 
