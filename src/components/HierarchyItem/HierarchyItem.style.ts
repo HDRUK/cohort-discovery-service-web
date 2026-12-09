@@ -33,6 +33,9 @@ export const listItemButtonSx =
         : "none",
     "&.Mui-focusVisible": {
       bgcolor: isSelected ? "background.default" : "transparent",
+      // Rows touch, so the next row's background was painting over the bottom of the focus outline.
+      // The negative offset draws the outline inside the row instead
+      outlineOffset: -4,
 
       "&:hover": {
         bgcolor: isSelected ? "background.default" : "highlight.main",
