@@ -31,15 +31,9 @@ const CohortBuilderClient = ({
   const [showGuidance, setShowGuidance] = useState(initialShowGuidance);
   const [hasOpenedCollectionsFilter, setHasOpenedCollectionsFilter] =
     useState(false);
-  const [isCollectionsFilterClosed, setIsCollectionsFilterClosed] =
-    useState(!open);
 
   if (open && !hasOpenedCollectionsFilter) {
     setHasOpenedCollectionsFilter(true);
-  }
-
-  if (open && isCollectionsFilterClosed) {
-    setIsCollectionsFilterClosed(false);
   }
 
   const router = useRouter();
@@ -85,7 +79,7 @@ const CohortBuilderClient = ({
         <FilterDatasets />
       </Stack>
 
-      <SelectDatasets onExited={() => setIsCollectionsFilterClosed(true)} />
+      <SelectDatasets />
 
       {!open && (
         <>
@@ -98,9 +92,7 @@ const CohortBuilderClient = ({
             <Stack direction="column" spacing={1} sx={{ flex: 1, minWidth: 0 }}>
               <CohortQueryInput
                 queries={userQueries}
-                autoFocus
-                isInitialLoad={!hasOpenedCollectionsFilter}
-                isLayoutSettled={isCollectionsFilterClosed}
+                autoFocus={!hasOpenedCollectionsFilter}
               />
               <Divider />
             </Stack>

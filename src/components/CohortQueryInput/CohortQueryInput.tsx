@@ -45,8 +45,6 @@ type CohortQueryInputProps = {
   syncFromQueryAsText?: boolean;
   resetOnSearch?: boolean;
   autoFocus?: boolean;
-  isInitialLoad?: boolean;
-  isLayoutSettled?: boolean;
 };
 
 const CohortQueryInputField = ({
@@ -54,8 +52,6 @@ const CohortQueryInputField = ({
   syncFromQueryAsText = false,
   resetOnSearch = true,
   autoFocus = false,
-  isInitialLoad = true,
-  isLayoutSettled = true,
 }: CohortQueryInputProps) => {
   const defaults = useDefaults();
 
@@ -84,9 +80,8 @@ const CohortQueryInputField = ({
    * should pop the examples open as normal, so this only guards that first
    * pristine focus and is cleared as soon as the user types or blurs.
    */
-  const [suppressInitialExamples, setSuppressInitialExamples] = useState(
-    autoFocus && isInitialLoad,
-  );
+  const [suppressInitialExamples, setSuppressInitialExamples] =
+    useState(autoFocus);
 
   const programmaticValueRef = useRef<string | null>(null);
   const lastSyncedQueryAsText = useRef<string | null>(null);
@@ -416,7 +411,6 @@ const CohortQueryInputField = ({
           };
 
           const showSearchOverlay =
-            isLayoutSettled &&
             !showChoicePrompt &&
             !isAppendMode &&
             openSearchOverlap &&

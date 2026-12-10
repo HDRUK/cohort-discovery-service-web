@@ -6,6 +6,7 @@ import Title from "../Title";
 import { DatasetErrors } from "@/utils/datasets";
 import FilterDatasetsSkeleton from "./FilterDatasetsSkeleton";
 import useHasMounted from "@/hooks/useHasMounted";
+import { useEffect, useRef } from "react";
 
 export const filterDatasetChipSx = {
   border: 1,
@@ -30,6 +31,17 @@ const FilterDatasets = () => {
   const noDatasets = selectedDatasets?.length === 0;
   const disabled = noDatasets && open;
 
+  const chipRef = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(open);
+
+  // Return focus to the chip when the panel closes, so keyboard users keep their place
+  useEffect(() => {
+    if (wasOpen.current && !open) {
+      chipRef.current?.focus();
+    }
+    wasOpen.current = open;
+  }, [open]);
+
   if (!hasMounted) {
     return <FilterDatasetsSkeleton />;
   }
@@ -46,6 +58,7 @@ const FilterDatasets = () => {
         >
           <Chip
             data-testid="filter-datasets-chip"
+            ref={chipRef}
             variant={noDatasets ? "outlined" : "filled"}
             disabled={disabled}
             onClick={() => {

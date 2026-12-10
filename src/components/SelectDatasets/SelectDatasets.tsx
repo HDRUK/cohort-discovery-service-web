@@ -24,11 +24,7 @@ import SearchBox from "../SearchBox";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useSessionData } from "@/contexts/SessionDataContext";
 
-type SelectDatasetsProps = {
-  onExited?: () => void;
-};
-
-const SelectDatasets = ({ onExited }: SelectDatasetsProps) => {
+const SelectDatasets = () => {
   const collections = useSessionData().userCollections;
   const selectedDatasets = useQueryBuilder((qb) => qb.selectedDatasets);
   const setSelectedDatasets = useQueryBuilder((qb) => qb.setSelectedDatasets);
@@ -123,7 +119,6 @@ const SelectDatasets = ({ onExited }: SelectDatasetsProps) => {
     <Collapse
       in={open}
       timeout={300}
-      onExited={onExited}
       sx={{
         ...(open && {
           mt: 2,
