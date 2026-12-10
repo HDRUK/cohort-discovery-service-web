@@ -271,9 +271,9 @@ const RuleWrapper = ({
       style={style}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      // Clicking a block also focuses it, so this pointer press check ensures
-      // the drag handle/delete button disappear after the mouse leaves,
-      // and that only keyboard focus keeps them showing
+      // The drag handle and delete button show while a block is hovered or focused, so keyboard users can reach them.
+      // Clicking a block also focuses it, which kept them showing after the mouse left.
+      // This check stops a pointer press from counting as focus
       onPointerDown={() => {
         isPointerPressRef.current = true;
         setTimeout(() => (isPointerPressRef.current = false));
