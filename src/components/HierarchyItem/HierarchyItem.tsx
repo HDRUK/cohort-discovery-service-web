@@ -63,6 +63,9 @@ export const HierarchyItem = ({
       id: node.id,
       groupId,
     },
+    // dnd-kit makes the drag wrapper a tab stop by default, but this list can only be dragged with a mouse,
+    // so it was an extra tab stop that did nothing. -1 removes it
+    attributes: { tabIndex: -1 },
   });
 
   const style = {
@@ -126,6 +129,8 @@ export const HierarchyItem = ({
     >
       <SquareRadio
         size="medium"
+        // The row already selects the item, so the radio was a second tab stop doing the same thing. -1 removes it
+        tabIndex={-1}
         checked={selected[node.id] || false}
         onClick={toggleCheckbox}
         onPointerDown={(e) => e.stopPropagation()}

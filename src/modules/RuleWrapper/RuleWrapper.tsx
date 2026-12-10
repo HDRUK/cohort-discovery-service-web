@@ -10,7 +10,7 @@ import {
   Fade,
   Divider,
 } from "@mui/material";
-import { ReactNode, useCallback, useMemo, useState } from "react";
+import { ReactNode, useCallback, useMemo, useRef, useState } from "react";
 import useSortable from "@/hooks/useSortable";
 import { useCohortBuilderContext } from "@/providers/CohortBuilderProvider";
 import useIsInDragOverlay from "@/hooks/useIsInDragOverlay";
@@ -144,6 +144,8 @@ const RuleWrapper = ({
 
   const [showHandle, setShowHandle] = useState(false);
   const [showDelete, setShowDelete] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
+  const isPointerPressRef = useRef(false);
 
   const handleOnSelect = useCallback(
     (e: React.MouseEvent) => {
@@ -269,12 +271,24 @@ const RuleWrapper = ({
       style={style}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
+      // The drag handle and delete button show while a block is hovered or focused, so keyboard users can reach them.
+      // Clicking a block also focuses it, which kept them showing after the mouse left.
+      // This check stops a pointer press from counting as focus
+      onPointerDown={() => {
+        isPointerPressRef.current = true;
+        setTimeout(() => (isPointerPressRef.current = false));
+      }}
+      onFocus={() => setHasFocus(!isPointerPressRef.current)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setHasFocus(false);
+      }}
       sx={containerSx(isSelected && !effectiveIsDragging)}
     >
       <Box sx={headerRowSx}>
         <Collapse
           in={
-            draggable && (showHandle || isInDragOverlay || effectiveIsDragging)
+            draggable &&
+            (showHandle || hasFocus || isInDragOverlay || effectiveIsDragging)
           }
           orientation="horizontal"
           collapsedSize={0}
@@ -284,7 +298,7 @@ const RuleWrapper = ({
           <Fade
             in={
               draggable &&
-              (showHandle || isInDragOverlay || effectiveIsDragging)
+              (showHandle || hasFocus || isInDragOverlay || effectiveIsDragging)
             }
           >
             <IconButton
@@ -316,6 +330,13 @@ const RuleWrapper = ({
             data-draggable="true"
             component="div"
             data-testid="clickable-card"
+            // AND/OR cards have nothing focusable inside, so keyboard users couldn't reach them or their drag and delete buttons.
+            // Making the card itself a tab stop gives focus somewhere to land, which then shows the buttons
+            {...(isOperatorNode && {
+              tabIndex: 0,
+              role: "group",
+              "aria-label": nodeName,
+            })}
             sx={mergeSx(
               cardSx(isSelected, valid, isHighlighted),
               isOperatorNode
@@ -340,36 +361,17 @@ const RuleWrapper = ({
             )}
           </Card>
         )}
-
-        {isOperatorNode && (
-          <Collapse
-            in={showHandle || isInDragOverlay || effectiveIsDragging}
-            orientation="horizontal"
-            collapsedSize={0}
-            unmountOnExit
-            sx={{ display: "flex", alignItems: "center" }}
-          >
-            <IconButton aria-label="Drag" size="small" sx={{ opacity: 0 }}>
-              <DragIndicator
-                fontSize="small"
-                sx={dragIconSx(effectiveIsDragging)}
-              />
-            </IconButton>
-          </Collapse>
-        )}
         <Collapse
-          in={showDelete || isInDragOverlay}
+          in={showDelete || hasFocus || isInDragOverlay}
           orientation="horizontal"
           collapsedSize={0}
           unmountOnExit
           sx={{ display: "flex", alignItems: "center" }}
         >
-          <Fade in={showDelete || isInDragOverlay}>
+          <Fade in={showDelete || hasFocus || isInDragOverlay}>
             <IconButton
               aria-label="Delete"
               size="small"
-              {...attributes}
-              {...listeners}
               sx={deleteButtonSx}
               onClick={handleDelete}
             >

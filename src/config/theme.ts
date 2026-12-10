@@ -10,6 +10,11 @@ import { deepmerge } from "@mui/utils";
 import { createHdrukTheme } from "@hdruk/ui/theme";
 import brandingTheme from "@branding/theme";
 
+export const focusOutline = (theme: Theme) => ({
+  outline: `2px solid ${theme.palette.secondary.main}`,
+  outlineOffset: 2,
+});
+
 const baseThemeOptions: ThemeOptions = {
   palette: {
     primary: {
@@ -151,7 +156,23 @@ const baseThemeOptions: ThemeOptions = {
           "&.Mui-selected": {
             backgroundColor: theme.palette.background.default,
           },
+          // Tab bars hide anything outside a tab, so focus outlines were getting cut off at the top and bottom.
+          // The negative offset draws the outline inside the tab instead
+          "&.Mui-focusVisible": {
+            outlineOffset: -4,
+          },
         }),
+      },
+    },
+    MuiTableCell: {
+      styleOverrides: {
+        // Table cells hide overflow, so a focused checkbox's outline was getting cut off at the cell edge.
+        // The negative offset draws it inside the checkbox's padding instead
+        root: {
+          "& .MuiCheckbox-root.Mui-focusVisible": {
+            outlineOffset: -4,
+          },
+        },
       },
     },
     MuiFormLabel: {
@@ -181,6 +202,13 @@ const baseThemeOptions: ThemeOptions = {
           "&.Mui-disabled": {
             backgroundColor: theme.palette.action.disabledBackground,
           },
+        }),
+      },
+    },
+    MuiButtonBase: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          "&.Mui-focusVisible": focusOutline(theme),
         }),
       },
     },
@@ -495,9 +523,16 @@ const baseThemeOptions: ThemeOptions = {
         }),
       },
     },
+    MuiSelect: {
+      styleOverrides: {
+        standard: ({ theme }) => ({
+          "&:focus-visible": focusOutline(theme),
+        }),
+      },
+    },
     MuiChip: {
       styleOverrides: {
-        root: () => ({
+        root: ({ theme }) => ({
           height: undefined,
           minHeight: undefined,
           padding: undefined,
@@ -507,6 +542,7 @@ const baseThemeOptions: ThemeOptions = {
           fontWeight: undefined,
           lineHeight: undefined,
           "&.Mui-focusVisible": undefined,
+          "&:focus-visible": focusOutline(theme),
           "&.Mui-disabled": undefined,
         }),
         outlined: () => ({

@@ -23,7 +23,7 @@ Some issues were found in the audit and accepted for now. The command skips them
 
 | Skipped | Why |
 | --- | --- |
-| `color-contrast` rule | Deferred to the redesign, as on the Gateway accessibility statement. Most failures come from `text.secondary` and `success.main` in `branding/theme.ts`. |
+| `color-contrast` rule | Deferred to the redesign, as on the Gateway accessibility statement. `text.secondary` and `success` in `branding/theme.ts`, which caused most failures, now use the CDS design tokens. The rest, including `primary.main`, are left for the redesign. |
 | Elements with `role="tablist"` | The top menus (`TopMenu`, `DashboardTabs`, Help) are page links built as ARIA tabs, so their `aria-controls` points at no tab panel. Left as is by decision. |
 
 When one of these is fixed, remove its entry from `A11Y_CONTEXT` or `A11Y_OPTIONS` so the check covers it again.
@@ -60,7 +60,7 @@ gh run view $(gh run list --workflow e2e.yml --branch "$(git branch --show-curre
 
 ## Limits
 
-Automated checks find roughly a third of WCAG issues. They do not cover keyboard use, focus order, zoom or how a screen reader reads a page, which need manual testing.
+Automated checks find roughly a third of WCAG issues. They do not cover keyboard use, focus order, zoom or how a screen reader reads a page, which need manual testing. For keyboard focus, see [Keyboard focus](keyboard-focus.md).
 
 ## cypress-axe and Cypress 16
 
