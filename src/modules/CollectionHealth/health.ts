@@ -44,6 +44,7 @@ export interface CollectionHealthRow {
   bunnyVersion: string | null;
   locationEnabled: boolean;
   deathEnabled: boolean;
+  specimenEnabled: boolean;
   checks: HealthCheck[];
   overall: { level: HealthLevel; label: string };
   regressionTestPids: string[];
@@ -343,6 +344,7 @@ export const buildCollectionHealth = (
     bunnyVersion: collection.latest_metadata?.bclink ?? null,
     locationEnabled: !!collection.location_enabled,
     deathEnabled: !!collection.death_enabled,
+    specimenEnabled: !!collection.specimen_enabled,
     checks,
     overall: buildOverall(checks),
     regressionTestPids: regressionChecks

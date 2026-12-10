@@ -322,6 +322,7 @@ export interface Collection extends WithTimestamps {
   is_synthetic?: boolean;
   location_enabled?: boolean;
   death_enabled?: boolean;
+  specimen_enabled?: boolean;
   deleted_at?: string | null;
 }
 
@@ -628,6 +629,7 @@ export interface CreateCollectionPost {
   is_synthetic?: boolean;
   location_enabled?: boolean;
   death_enabled?: boolean;
+  specimen_enabled?: boolean;
 }
 
 export interface UpdateCollectionPayload {

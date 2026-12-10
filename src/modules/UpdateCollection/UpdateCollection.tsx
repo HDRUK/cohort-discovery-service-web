@@ -65,6 +65,7 @@ const getDefaultValues = (collection: CollectionWithHosts | null) => {
         is_synthetic: false,
         location_enabled: false,
         death_enabled: false,
+        specimen_enabled: false,
       },
       config: {
         frequency_mode: Number(FrequencyMode.WEEKLY),
@@ -86,6 +87,7 @@ const getDefaultValues = (collection: CollectionWithHosts | null) => {
     is_synthetic,
     location_enabled,
     death_enabled,
+    specimen_enabled,
   } = collection;
   return {
     collection: {
@@ -98,6 +100,7 @@ const getDefaultValues = (collection: CollectionWithHosts | null) => {
       is_synthetic: is_synthetic,
       location_enabled: location_enabled ?? false,
       death_enabled: death_enabled ?? false,
+      specimen_enabled: specimen_enabled ?? false,
     },
     config: {
       frequency_mode: config.frequency_mode,
