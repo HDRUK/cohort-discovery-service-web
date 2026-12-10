@@ -361,31 +361,6 @@ const RuleWrapper = ({
             )}
           </Card>
         )}
-
-        {isOperatorNode && (
-          <Collapse
-            in={
-              showHandle || hasFocus || isInDragOverlay || effectiveIsDragging
-            }
-            orientation="horizontal"
-            collapsedSize={0}
-            unmountOnExit
-            sx={{ display: "flex", alignItems: "center" }}
-          >
-            {/* Invisible spacer that balances the drag handle. Now that it also shows on focus, it would be a hidden tab stop, so it's kept out of the Tab order and from screen readers */}
-            <IconButton
-              size="small"
-              tabIndex={-1}
-              aria-hidden
-              sx={{ opacity: 0 }}
-            >
-              <DragIndicator
-                fontSize="small"
-                sx={dragIconSx(effectiveIsDragging)}
-              />
-            </IconButton>
-          </Collapse>
-        )}
         <Collapse
           in={showDelete || hasFocus || isInDragOverlay}
           orientation="horizontal"
