@@ -311,6 +311,7 @@ export interface Collection extends WithTimestamps {
   };
   last_active: string | null;
   last_successful_query?: Task | null;
+  last_query?: Task | null;
   demographics?: Distribution[];
   latest_successful_demographic_result_file?: ResultFile | null;
   latest_successful_concept_result_file?: ResultFile | null;
