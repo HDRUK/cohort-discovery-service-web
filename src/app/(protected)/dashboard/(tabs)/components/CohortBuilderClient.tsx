@@ -29,6 +29,13 @@ const CohortBuilderClient = ({
 }: CohortBuilderClientProps) => {
   const open = useQueryBuilder((qb) => qb.openSelectDatasetsPanel);
   const [showGuidance, setShowGuidance] = useState(initialShowGuidance);
+  const [hasOpenedCollectionsFilter, setHasOpenedCollectionsFilter] =
+    useState(false);
+
+  if (open && !hasOpenedCollectionsFilter) {
+    setHasOpenedCollectionsFilter(true);
+  }
+
   const router = useRouter();
   const { searchParams } = useSearchParams();
   const urlQueryPid = searchParams.get("query");
@@ -83,7 +90,10 @@ const CohortBuilderClient = ({
             display="flex"
           >
             <Stack direction="column" spacing={1} sx={{ flex: 1, minWidth: 0 }}>
-              <CohortQueryInput queries={userQueries} autoFocus />
+              <CohortQueryInput
+                queries={userQueries}
+                autoFocus={!hasOpenedCollectionsFilter}
+              />
               <Divider />
             </Stack>
           </Stack>
