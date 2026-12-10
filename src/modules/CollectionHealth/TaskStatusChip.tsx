@@ -7,6 +7,7 @@ const STATUS: Record<
 > = {
   succeeded: { label: "Succeeded", color: "success" },
   failed: { label: "Failed", color: "error" },
+  blocked: { label: "Blocked", color: "default" },
   in_flight: { label: "In flight", color: "info" },
   pending: { label: "Pending", color: "default" },
 };

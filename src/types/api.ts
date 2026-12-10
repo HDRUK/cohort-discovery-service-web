@@ -238,6 +238,7 @@ export interface TaskHistorySummary {
   tasks: number;
   succeeded: number;
   failed: number;
+  blocked: number;
   in_flight: number;
   pending: number;
   task_types: Record<string, number>;
@@ -258,7 +259,7 @@ export interface TaskHistoryRun {
 }
 
 export type TaskHistoryStatus =
-  "succeeded" | "failed" | "in_flight" | "pending";
+  "succeeded" | "failed" | "blocked" | "in_flight" | "pending";
 
 export interface TaskHistoryTask {
   pid: string;
