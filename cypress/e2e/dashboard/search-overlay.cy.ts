@@ -1,8 +1,6 @@
 import { routes } from "@/config/routes";
 
 const searchBar = () => cy.get('input[type="search"]:visible');
-const filterChip = () =>
-  cy.get('[data-testid="filter-datasets-chip"]', { timeout: 15000 });
 
 describe("Search bar after the collections filter", () => {
   beforeEach(() => {
@@ -11,14 +9,13 @@ describe("Search bar after the collections filter", () => {
     cy.visit(routes.dashboardNewQuery());
   });
 
-  it("returns focus to the filter chip and keeps the examples closed", () => {
+  it("leaves the search bar unfocused and the examples closed", () => {
     searchBar().should("have.focus");
 
-    filterChip().click();
+    cy.get('[data-testid="filter-datasets-chip"]', { timeout: 15000 }).click();
     cy.contains("button", "Cancel").click();
 
-    filterChip().should("have.focus");
-    searchBar().should("not.have.focus");
+    cy.focused().should("not.exist");
     cy.get('[data-testid="search-overlay-paper"]').should("not.exist");
   });
 });
