@@ -44,6 +44,7 @@ export interface CollectionHealthRow {
   bunnyVersion: string | null;
   locationEnabled: boolean;
   deathEnabled: boolean;
+  specimenEnabled: boolean;
   checks: HealthCheck[];
   overall: { level: HealthLevel; label: string };
   regressionTestPids: string[];
@@ -128,6 +129,7 @@ const buildPingCheck = (
 
 const buildCohortQueryCheck = (
   task: Task | null | undefined,
+  lastQuery: Task | null | undefined,
   now: number,
 ): HealthCheck => {
   if (!task) {
@@ -143,6 +145,17 @@ const buildCohortQueryCheck = (
   }
 
   const when = task.completed_at ?? task.created_at;
+
+  if (lastQuery?.failed_at) {
+    return {
+      id: "cohort_query",
+      label: "Cohort query",
+      stage: 2,
+      level: "warn",
+      value: formatAge(lastQuery.failed_at, now),
+      detail: `Latest A-type query failed ${getDatetime(lastQuery.failed_at)} (${formatAge(lastQuery.failed_at, now)} ago). Task ${lastQuery.pid}. Last successful query ${getDatetime(when ?? undefined)}, task ${task.pid}.`,
+    };
+  }
 
   return {
     id: "cohort_query",
@@ -314,7 +327,11 @@ export const buildCollectionHealth = (
       thresholds.pingB,
       now,
     ),
-    buildCohortQueryCheck(collection.last_successful_query, now),
+    buildCohortQueryCheck(
+      collection.last_successful_query,
+      collection.last_query,
+      now,
+    ),
     buildScanCheck(
       "concept_scan",
       "Concept scan",
@@ -343,6 +360,7 @@ export const buildCollectionHealth = (
     bunnyVersion: collection.latest_metadata?.bclink ?? null,
     locationEnabled: !!collection.location_enabled,
     deathEnabled: !!collection.death_enabled,
+    specimenEnabled: !!collection.specimen_enabled,
     checks,
     overall: buildOverall(checks),
     regressionTestPids: regressionChecks

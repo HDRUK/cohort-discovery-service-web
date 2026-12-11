@@ -173,6 +173,15 @@ export const CollectionHealthDetail = ({
                   : "Death data is disabled on this collection"
               }
             />
+            <FeatureChip
+              label="Specimen"
+              enabled={row.specimenEnabled}
+              title={
+                row.specimenEnabled
+                  ? "Specimen data is available on this collection"
+                  : "Specimen data is disabled on this collection"
+              }
+            />
             {row.isSynthetic && (
               <Tooltip title="This collection has been marked as being synthetic data">
                 <Chip

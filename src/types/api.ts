@@ -238,6 +238,7 @@ export interface TaskHistorySummary {
   tasks: number;
   succeeded: number;
   failed: number;
+  blocked: number;
   in_flight: number;
   pending: number;
   task_types: Record<string, number>;
@@ -258,7 +259,7 @@ export interface TaskHistoryRun {
 }
 
 export type TaskHistoryStatus =
-  "succeeded" | "failed" | "in_flight" | "pending";
+  "succeeded" | "failed" | "blocked" | "in_flight" | "pending";
 
 export interface TaskHistoryTask {
   pid: string;
@@ -311,6 +312,7 @@ export interface Collection extends WithTimestamps {
   };
   last_active: string | null;
   last_successful_query?: Task | null;
+  last_query?: Task | null;
   demographics?: Distribution[];
   latest_successful_demographic_result_file?: ResultFile | null;
   latest_successful_concept_result_file?: ResultFile | null;
@@ -322,6 +324,7 @@ export interface Collection extends WithTimestamps {
   is_synthetic?: boolean;
   location_enabled?: boolean;
   death_enabled?: boolean;
+  specimen_enabled?: boolean;
   deleted_at?: string | null;
 }
 
@@ -628,6 +631,7 @@ export interface CreateCollectionPost {
   is_synthetic?: boolean;
   location_enabled?: boolean;
   death_enabled?: boolean;
+  specimen_enabled?: boolean;
 }
 
 export interface UpdateCollectionPayload {

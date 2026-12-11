@@ -210,6 +210,33 @@ describe("stage 2 data checks", () => {
     ).toBe("fail");
   });
 
+  it("warns when the latest cohort query failed after an earlier success", () => {
+    const failedQuery = {
+      pid: "failed-task-pid",
+      created_at: isoAgo(30_000),
+      completed_at: isoAgo(30_000),
+      failed_at: isoAgo(30_000),
+    } as Task;
+
+    const check = getCheck(
+      health({ last_query: failedQuery }),
+      "cohort_query",
+    );
+
+    expect(check?.level).toBe("warn");
+    expect(check?.detail).toContain("failed-task-pid");
+    expect(check?.detail).toContain(", task task-pid.");
+  });
+
+  it("stays ok when the latest cohort query is the successful one", () => {
+    const check = getCheck(
+      health({ last_query: successfulQuery(60_000) }),
+      "cohort_query",
+    );
+
+    expect(check?.level).toBe("ok");
+  });
+
   it("warns when a scan file arrived but post-processing did not finish", () => {
     const row = health({
       latest_successful_concept_result_file: resultFile(60_000, "failed"),
