@@ -225,7 +225,7 @@ describe("stage 2 data checks", () => {
 
     expect(check?.level).toBe("warn");
     expect(check?.detail).toContain("failed-task-pid");
-    expect(check?.detail).toContain("task-pid");
+    expect(check?.detail).toContain(", task task-pid.");
   });
 
   it("stays ok when the latest cohort query is the successful one", () => {
