@@ -119,7 +119,6 @@ export interface QueryBuilderStoreState {
   createNewRule: () => RuleNodeType;
   createNewGroup: () => RuleNodeType;
   createNewOperator: () => RuleNodeType;
-  createNewAgeFilter: () => RuleNodeType;
 
   addDemographics: () => void;
   removeDemographics: () => void;
@@ -370,7 +369,6 @@ const state: StateCreator<QueryBuilderStoreState> = (set, get) => ({
   createNewRule: () => get().createNewNode(NodeKind.RULE),
   createNewGroup: () => get().createNewNode(NodeKind.GROUP),
   createNewOperator: () => get().createNewNode(NodeKind.OPERATOR),
-  createNewAgeFilter: () => get().createNewNode(NodeKind.AGE_FILTER),
 
   addDemographics: () => {
     const { queryBuilderJson, setQueryBuilderJson } = get();
