@@ -181,6 +181,10 @@ export default function TopMenuTabs({ pathname }: TopMenuTabsProps) {
             "& .MuiSkeleton-root": {
               bgcolor: alpha(theme.palette.secondary.contrastText, 0.3),
             },
+            // The default focus outline is the same blue as the selected tab, so it was invisible here and is made white instead
+            "&.Mui-focusVisible": {
+              outlineColor: theme.palette.secondary.contrastText,
+            },
           },
         })}
         tabHeaderSx={(theme) => ({

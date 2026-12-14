@@ -1,5 +1,6 @@
 import { Theme } from "@mui/material/styles";
 import { SxProps } from "@mui/system";
+import { focusOutline } from "@/config/theme";
 
 export const containerSx = (isSelected: boolean): SxProps<Theme> => ({
   border: 1,
@@ -109,4 +110,5 @@ export const operatorCardSx = (
     bgcolor: isSelected ? undefined : "highlight.main",
     cursor: "pointer",
   },
+  "&:focus-visible": (theme: Theme) => focusOutline(theme),
 });

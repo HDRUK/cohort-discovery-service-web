@@ -254,6 +254,9 @@ const TaskHistoryChart = ({
           >
             <LineChart
               height={CHART_HEIGHT}
+              // MUI X adds a blur listener to the chart, which made Chrome treat it as an unnamed tab stop that did nothing.
+              // -1 removes it, as the chart can't be used with a keyboard and its totals are summarised in text below it
+              tabIndex={-1}
               xAxis={[{ ...sharedXAxis }]}
               yAxis={[{ label: "runs in flight", min: 0, width: Y_AXIS_WIDTH }]}
               onMarkClick={handleMarkClick}
@@ -274,6 +277,7 @@ const TaskHistoryChart = ({
 
             <LineChart
               height={CHART_HEIGHT}
+              tabIndex={-1}
               xAxis={[{ ...sharedXAxis }]}
               yAxis={[{ label: "seconds", min: 0, width: Y_AXIS_WIDTH }]}
               onMarkClick={handleMarkClick}

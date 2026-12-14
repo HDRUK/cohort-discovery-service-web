@@ -138,6 +138,7 @@ const SwimLane = ({
           })}
           {...rest}
           size={size}
+          inert={size === 0}
         >
           {topSlot && (
             <Paper

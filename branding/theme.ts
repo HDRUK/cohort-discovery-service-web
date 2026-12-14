@@ -3,9 +3,9 @@ import { ThemeOptions } from "@mui/material/styles";
 const brandingTheme: ThemeOptions = {
   palette: {
     success: {
-      main: "#3db28c",
+      main: "#4B7E59",
       light: "#6edbb0",
-      dark: "#2b7e61",
+      dark: "#457050",
       contrastText: "#ffffff",
     },
     highlight: {
@@ -16,7 +16,7 @@ const brandingTheme: ThemeOptions = {
     },
     text: {
       primary: "#4D5B59",
-      secondary: "#878E95",
+      secondary: "#505A60",
     },
     background: {
       default: "#F2F2F2",

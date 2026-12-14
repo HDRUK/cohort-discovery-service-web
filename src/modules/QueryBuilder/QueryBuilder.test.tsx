@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom";
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import QueryBuilder from "./QueryBuilder";
 
@@ -79,7 +79,11 @@ describe("QueryBuilder", () => {
     const rendered = render(
       <MockCohortDiscoveryServiceStore
         overrides={{
-          queryBuilder: { queryBuilderJson: query, setQueryBuilderJson },
+          queryBuilder: {
+            queryBuilderJson: query,
+            setQueryBuilderJson,
+            selectNodeWithModifiers: jest.fn(),
+          },
         }}
       >
         <QueryBuilder />
@@ -143,6 +147,109 @@ describe("QueryBuilder", () => {
       ).toBeInTheDocument();
       return;
     });
+  });
+
+  it.each([
+    ["clicked", null],
+    ["Enter is pressed", "{Enter}"],
+    ["Space is pressed", " "],
+  ])(
+    "deletes the rule when Delete is %s",
+    async (_, key) => {
+      const user = userEvent.setup();
+      renderComponent();
+      setQueryBuilderJson.mockClear();
+
+      const TARGET_TEXT = "Chronic kidney disease stage 3";
+      const wrapper = screen
+        .getByText(TARGET_TEXT, { exact: false })
+        .closest('[data-testid="sortable-rule"]') as HTMLElement;
+
+      const ruleId = within(wrapper)
+        .getAllByTestId("clickable-card")[0]
+        .getAttribute("data-id");
+      expect(JSON.stringify(getQueryJson())).toContain(ruleId);
+
+      await user.hover(wrapper);
+      const deleteButton = await within(wrapper).findByLabelText("Delete");
+
+      if (key === null) {
+        await user.click(deleteButton);
+      } else {
+        deleteButton.focus();
+        await user.keyboard(key);
+      }
+
+      expect(setQueryBuilderJson).toHaveBeenCalledTimes(1);
+      expect(JSON.stringify(setQueryBuilderJson.mock.calls[0][0])).not.toContain(
+        ruleId,
+      );
+    },
+  );
+
+  it("shows a rule's and its group's buttons while focus is inside the rule", async () => {
+    const user = userEvent.setup();
+    renderComponent();
+
+    const rule = screen
+      .getByText("Moderna - SARS-CoV-2 (COVID-19) vaccine", { exact: false })
+      .closest('[data-testid="sortable-rule"]') as HTMLElement;
+    const group = rule.parentElement?.closest(
+      '[data-testid="sortable-rule"]',
+    ) as HTMLElement;
+    expect(within(rule).queryByLabelText("Delete")).not.toBeInTheDocument();
+
+    while (!rule.contains(document.activeElement)) await user.tab();
+
+    expect(within(rule).getByLabelText("Drag")).toBeInTheDocument();
+    expect(within(rule).getByLabelText("Delete")).toBeInTheDocument();
+    expect(within(group).getAllByLabelText("Drag")).toHaveLength(2);
+
+    act(() => (document.activeElement as HTMLElement).blur());
+
+    await waitFor(() =>
+      expect(within(rule).queryByLabelText("Delete")).not.toBeInTheDocument(),
+    );
+  });
+
+  it("lets keyboard users reach an AND/OR block and its buttons", async () => {
+    renderComponent();
+
+    const operator = screen
+      .getByText("OR")
+      .closest('[data-testid="clickable-card"]') as HTMLElement;
+    expect(operator).toHaveAttribute("tabindex", "0");
+    expect(operator).toHaveRole("group");
+    expect(operator).toHaveAccessibleName();
+
+    act(() => operator.focus());
+
+    const wrapper = operator.closest(
+      '[data-testid="sortable-rule"]',
+    ) as HTMLElement;
+    expect(within(wrapper).getByLabelText("Drag")).toBeInTheDocument();
+    expect(within(wrapper).getByLabelText("Delete")).toBeInTheDocument();
+  });
+
+  it("hides a block's buttons when the mouse leaves, even after clicking into it", async () => {
+    const user = userEvent.setup();
+    renderComponent();
+
+    const operator = screen
+      .getByText("OR")
+      .closest('[data-testid="clickable-card"]') as HTMLElement;
+    const wrapper = operator.closest(
+      '[data-testid="sortable-rule"]',
+    ) as HTMLElement;
+
+    await user.click(operator);
+    expect(wrapper).toContainElement(document.activeElement as HTMLElement);
+
+    await user.unhover(wrapper);
+
+    await waitFor(() =>
+      expect(within(wrapper).queryAllByLabelText("Delete")).toHaveLength(0),
+    );
   });
 
   it("moves the selected rule to the bottom after drag-and-drop", async () => {
