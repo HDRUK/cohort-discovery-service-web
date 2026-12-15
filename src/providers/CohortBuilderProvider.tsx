@@ -116,7 +116,6 @@ export const CohortBuilderProvider = ({
     boardIndex,
     createNewGroup,
     createNewRule,
-    createNewAgeFilter,
     createNewOperator,
   } = useQueryBuilder((qb) => ({
     queryBuilderJson: qb.queryBuilderJson,
@@ -124,7 +123,6 @@ export const CohortBuilderProvider = ({
     boardIndex: qb.boardIndex,
     createNewGroup: qb.createNewGroup,
     createNewRule: qb.createNewRule,
-    createNewAgeFilter: qb.createNewAgeFilter,
     createNewOperator: qb.createNewOperator,
   }));
 
@@ -353,16 +351,15 @@ export const CohortBuilderProvider = ({
 
   const actions = useMemo<Action[]>(
     () => [
-      queryBuilderUseDemographicRule
-        ? {
-            action: showDemographics,
-            label: "Add demographic rule",
-            disabled: demographicsVisible,
-          }
-        : {
-            action: () => createAndScroll(createNewAgeFilter),
-            label: "Add age rule",
-          },
+      ...(queryBuilderUseDemographicRule
+        ? [
+            {
+              action: showDemographics,
+              label: "Add demographic rule",
+              disabled: demographicsVisible,
+            },
+          ]
+        : []),
       { action: () => createAndScroll(createNewRule), label: "Add rule" },
       { action: () => createAndScroll(createNewOperator), label: "Add and/or" },
       { action: () => createAndScroll(createNewGroup), label: "Add group" },
@@ -372,7 +369,6 @@ export const CohortBuilderProvider = ({
       createNewRule,
       createNewGroup,
       createNewOperator,
-      createNewAgeFilter,
       showDemographics,
       demographicsVisible,
       queryBuilderUseDemographicRule,

@@ -13,7 +13,6 @@ import React, { useCallback, useMemo } from "react";
 import useQueryBuilder from "@/hooks/useQueryBuilder";
 import ActionMenuSection from "@/components/ActionMenuSection";
 import {
-  createAgeFilter,
   createRuleGroup,
   createOperator,
   createRule,
@@ -121,20 +120,6 @@ const Guidance = () => {
     const node = findById(queryBuilderJson, String(selectedIds[0]));
     return node;
   }, [queryBuilderJson, selectedIds]);
-
-  const handleCreateNewAgeFilterInGroup = useCallback(
-    (id: RuleGroupType["id"], rules: RuleGroupType["rules"]) => {
-      const newRules = [createAgeFilter(), createOperator(), ...rules];
-
-      setQueryBuilderJson(
-        updateById(queryBuilderJson, id, (node) => ({
-          ...node,
-          rules: newRules,
-        })),
-      );
-    },
-    [queryBuilderJson, setQueryBuilderJson],
-  );
 
   const handleCreateNewOperatorInGroup = useCallback(
     (id: RuleGroupType["id"], rules: RuleGroupType["rules"]) => {
@@ -291,12 +276,6 @@ const Guidance = () => {
     const { id, rules } = group;
     return {
       ...baseComponents,
-      AddNewAgeFilterButton: (props: AddButtonProps) => (
-        <AddButton
-          {...props}
-          onClick={() => handleCreateNewAgeFilterInGroup(id, rules)}
-        />
-      ),
       AddNewOperatorButton: (props: AddButtonProps) => (
         <AddButton
           {...props}

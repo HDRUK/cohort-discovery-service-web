@@ -14,7 +14,6 @@ import {
   findById,
   findByIdWithNeighbors,
   getSelectedOrdered,
-  createAgeFilter,
 } from "@/utils/rules";
 import { useCallback, useMemo } from "react";
 import { useCohortBuilderContext } from "@/providers/CohortBuilderProvider";
@@ -177,23 +176,6 @@ const useNodeActions = (
     });
   }, [createAndScroll, id, groupRules, queryBuilderJson, setQueryBuilderJson]);
 
-  const handleCreateNewAgeFilter = useCallback(() => {
-    if (!groupRules) return;
-    createAndScroll(() => {
-      const newAgeFilter = createAgeFilter();
-      const newRules = [newAgeFilter, createOperator(), ...groupRules];
-
-      setQueryBuilderJson(
-        updateById(queryBuilderJson, id, (node) => ({
-          ...node,
-          rules: newRules,
-        })),
-      );
-
-      return newAgeFilter;
-    });
-  }, [createAndScroll, id, groupRules, queryBuilderJson, setQueryBuilderJson]);
-
   const handleCreateNewOperator = useCallback(() => {
     if (!groupRules) return;
     createAndScroll(() => {
@@ -224,7 +206,6 @@ const useNodeActions = (
       ? [
           { action: handleCreateNewRule, label: "Add Rule" },
           { action: handleCreateNewOperator, label: "Add And/Or" },
-          { action: handleCreateNewAgeFilter, label: "Add Age Rule" },
           { action: handleCollapseGroup, label: "Ungroup" },
         ]
       : []),
