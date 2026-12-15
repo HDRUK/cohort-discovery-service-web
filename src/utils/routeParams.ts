@@ -31,7 +31,7 @@ export const parseQueryListParams = (
     page: toPage(searchParams.get("page")),
     per_page: clampPerPage(searchParams.get("per_page") ?? undefined),
     sort: searchParams.get("sort") ?? undefined,
-    search_term: searchParams.get("name[]") ?? undefined,
+    search_term: searchParams.get("search_term") ?? undefined,
   });
 
 const MAX_SEARCH_TERM_LENGTH = 255;
