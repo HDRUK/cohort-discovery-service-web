@@ -13,6 +13,7 @@ import React, { useCallback, useMemo } from "react";
 import useQueryBuilder from "@/hooks/useQueryBuilder";
 import ActionMenuSection from "@/components/ActionMenuSection";
 import {
+  createAgeFilter,
   createRuleGroup,
   createOperator,
   createRule,
@@ -121,6 +122,20 @@ const Guidance = () => {
     return node;
   }, [queryBuilderJson, selectedIds]);
 
+  const handleCreateNewAgeFilterInGroup = useCallback(
+    (id: RuleGroupType["id"], rules: RuleGroupType["rules"]) => {
+      const newRules = [createAgeFilter(), createOperator(), ...rules];
+
+      setQueryBuilderJson(
+        updateById(queryBuilderJson, id, (node) => ({
+          ...node,
+          rules: newRules,
+        })),
+      );
+    },
+    [queryBuilderJson, setQueryBuilderJson],
+  );
+
   const handleCreateNewOperatorInGroup = useCallback(
     (id: RuleGroupType["id"], rules: RuleGroupType["rules"]) => {
       const newRules = [createOperator(), ...rules];
@@ -163,7 +178,11 @@ const Guidance = () => {
     [queryBuilderJson, setQueryBuilderJson],
   );
 
-  const { constrainForBunnyV1, queryBuilderAllowNestedGroups } = useFeatures();
+  const {
+    constrainForBunnyV1,
+    queryBuilderAllowNestedGroups,
+    queryBuilderUseDemographicRule,
+  } = useFeatures();
 
   const handleDelete = useCallback(() => {
     const newQuery = selectedIds.reduce(
@@ -276,6 +295,12 @@ const Guidance = () => {
     const { id, rules } = group;
     return {
       ...baseComponents,
+      AddNewAgeFilterButton: (props: AddButtonProps) => (
+        <AddButton
+          {...props}
+          onClick={() => handleCreateNewAgeFilterInGroup(id, rules)}
+        />
+      ),
       AddNewOperatorButton: (props: AddButtonProps) => (
         <AddButton
           {...props}
@@ -398,6 +423,7 @@ const Guidance = () => {
           <GroupGuidance
             components={makeGroupComponents(selectedNode)}
             nestedGroupsEnabled={queryBuilderAllowNestedGroups ?? false}
+            demographicRuleEnabled={queryBuilderUseDemographicRule ?? false}
           />
         </ActionMenuSection>
       );

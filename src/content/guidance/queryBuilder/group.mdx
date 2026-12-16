@@ -1,6 +1,7 @@
 {/**
   * @typedef Props
   * @property {boolean} nestedGroupsEnabled
+  * @property {boolean} demographicRuleEnabled
   */}
 
 Groups are used to combine conditions with AND/OR logic, making complex cohort definitions easier to build and understand.
@@ -10,5 +11,7 @@ Groups are used to combine conditions with AND/OR logic, making complex cohort d
 <AddNewRuleButton label="Add new rule to group"/>
 
 <AddNewOperatorButton label="Add new and/or to group"/>
+
+{props.demographicRuleEnabled ? null : <AddNewAgeFilterButton label="Add new age rule to group"/>}
 
 {props.nestedGroupsEnabled ? <AddNewGroupButton label="Add new subgroup to group"/> : null}
