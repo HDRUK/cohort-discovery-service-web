@@ -91,6 +91,14 @@ async function extractErrorMessage(response: Response): Promise<string> {
     const data = await response.json();
     console.error(data?.errors);
 
+    const errors = data?.errors;
+    if (errors && typeof errors === "object") {
+      const fieldErrors = Object.values(errors)
+        .flat()
+        .filter((error) => typeof error === "string");
+      if (fieldErrors.length > 0) return fieldErrors.join(" ");
+    }
+
     if (typeof data?.message === "string") {
       return data.message;
     }
