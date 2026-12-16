@@ -44,6 +44,18 @@ describe("describeCollectionSave", () => {
     expect(message).toContain("Anything before that step was saved");
   });
 
+  it("ends with the API's reason exactly as sent, so its punctuation stays correct", () => {
+    const { message } = describeCollectionSave('collection "Cohort A"', {
+      ok: false,
+      failedStep: "details",
+      message: "It needs BUNNY 1.9.0 or newer.",
+    });
+
+    expect(message).toBe(
+      "Couldn't save the collection details for collection \"Cohort A\". Anything before that step was saved, so check it and try again. Reason: It needs BUNNY 1.9.0 or newer.",
+    );
+  });
+
   it("names the collection whose workgroup changes failed", () => {
     const { ok, message } = describeCollectionSave("3 collections", {
       ok: false,
@@ -54,7 +66,7 @@ describe("describeCollectionSave", () => {
 
     expect(ok).toBe(false);
     expect(message).toBe(
-      "Couldn't save the workgroup changes for \"Cohort B\": Workgroup not found. Collections before it in the list were updated and the ones after it weren't, so check them and save again.",
+      "Couldn't save the workgroup changes for \"Cohort B\". Collections before it in the list were updated and the ones after it weren't, so check them and save again. Reason: Workgroup not found",
     );
   });
 
