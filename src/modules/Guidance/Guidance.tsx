@@ -295,12 +295,15 @@ const Guidance = () => {
     const { id, rules } = group;
     return {
       ...baseComponents,
-      AddNewAgeFilterButton: (props: AddButtonProps) => (
-        <AddButton
-          {...props}
-          onClick={() => handleCreateNewAgeFilterInGroup(id, rules)}
-        />
-      ),
+      AddNewAgeFilterButton: (props: AddButtonProps) =>
+        queryBuilderUseDemographicRule ? (
+          <></>
+        ) : (
+          <AddButton
+            {...props}
+            onClick={() => handleCreateNewAgeFilterInGroup(id, rules)}
+          />
+        ),
       AddNewOperatorButton: (props: AddButtonProps) => (
         <AddButton
           {...props}
@@ -423,7 +426,6 @@ const Guidance = () => {
           <GroupGuidance
             components={makeGroupComponents(selectedNode)}
             nestedGroupsEnabled={queryBuilderAllowNestedGroups ?? false}
-            demographicRuleEnabled={queryBuilderUseDemographicRule ?? false}
           />
         </ActionMenuSection>
       );
