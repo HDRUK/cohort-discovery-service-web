@@ -12,7 +12,7 @@ import { useSessionUser } from "@/contexts/SessionDataContext";
 const BANNER_LABEL = "New!";
 const BANNER_HEADING = "Optional NHS Research SDE Cohort";
 const BANNER_MESSAGE =
-  "Additional datasets are available but require you go to through a separate approval process.";
+  "Additional datasets are available but require you to go through a separate approval process.";
 const BANNER_CTA_LABEL = "Apply for Data Access";
 const BANNER_CTA_URL = `${getOrganisationUrl()}/account/profile/cohort-discovery-request`;
 
