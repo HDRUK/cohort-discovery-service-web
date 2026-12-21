@@ -71,6 +71,7 @@ const summaryLine = (summary: TaskHistorySummary): string => {
     `${summary.failed.toLocaleString()} failed`,
   ];
 
+  if (summary.blocked > 0) outcomes.push(`${summary.blocked} blocked`);
   if (summary.in_flight > 0) outcomes.push(`${summary.in_flight} in flight`);
   if (summary.pending > 0) outcomes.push(`${summary.pending} pending`);
   if (summary.attempts.retried_tasks > 0) {

@@ -12,6 +12,7 @@ import { UpdateCollectionFormValues } from "@/types/forms";
 import ToggleSynthetic from "../ToggleSynthetic";
 import ToggleLocation from "../ToggleLocation";
 import ToggleDeath from "../ToggleDeath";
+import ToggleSpecimen from "../ToggleSpecimen";
 import useFeatures from "@/hooks/useFeatures";
 
 interface CollectionConfigProps {
@@ -62,6 +63,7 @@ const CollectionConfig = ({
           <ToggleSynthetic disabled={disabled} />
           {queryBuilderUseLocation && <ToggleLocation disabled={disabled} />}
           {queryBuilderUseDeath && <ToggleDeath disabled={disabled} />}
+          <ToggleSpecimen disabled={disabled} />
         </Stack>
       </Stack>
       <Stack>

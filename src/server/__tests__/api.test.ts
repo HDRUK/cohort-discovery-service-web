@@ -115,6 +115,24 @@ describe("request", () => {
     });
   });
 
+  it("explains a validation failure with every field error, not the generic message", async () => {
+    global.fetch = respondWith(422, {
+      message: "Request data is not valid.",
+      errors: {
+        location_enabled: ["Location needs BUNNY 1.8.0 or newer."],
+        death_enabled: ["Death needs BUNNY 1.9.0 or newer."],
+      },
+    });
+
+    await expect(
+      apiPost("a-token", "/api/v1/collections/1", {}),
+    ).rejects.toMatchObject({
+      status: 422,
+      message:
+        "Location needs BUNNY 1.8.0 or newer. Death needs BUNNY 1.9.0 or newer.",
+    });
+  });
+
   it("returns the error as a result in RESULT mode", async () => {
     global.fetch = respondWith(401, { message: "Unauthenticated" });
 

@@ -24,14 +24,14 @@ export const describeCollectionSave = (
   if (!result.ok && result.failedCollection) {
     return {
       ok: false,
-      message: `Couldn't save ${STEP_LABELS[result.failedStep]} for ${nameCollection(result.failedCollection)}: ${result.message}. Collections before it in the list were updated and the ones after it weren't, so check them and save again.`,
+      message: `Couldn't save ${STEP_LABELS[result.failedStep]} for ${nameCollection(result.failedCollection)}. Collections before it in the list were updated and the ones after it weren't, so check them and save again. Reason: ${result.message}`,
     };
   }
 
   if (!result.ok) {
     return {
       ok: false,
-      message: `Couldn't save ${STEP_LABELS[result.failedStep]} for ${subject}: ${result.message}. Anything before that step was saved, so check it and try again.`,
+      message: `Couldn't save ${STEP_LABELS[result.failedStep]} for ${subject}. Anything before that step was saved, so check it and try again. Reason: ${result.message}`,
     };
   }
 
