@@ -30,30 +30,29 @@ const renderRule = (concepts: Concept[]) => {
   );
 };
 
-const deleteConcept = async (position: number) => {
-  // The delete buttons have no accessible name, so they are found through their MUI icon
-  const icon = screen.getAllByTestId("CancelIcon")[position];
-  await userEvent.click(icon.closest("button") as HTMLElement);
-};
+const deleteConcept = (name: string) =>
+  userEvent.click(screen.getByRole("button", { name: `Remove ${name}` }));
 
 const savedConcept = () =>
   (setQueryBuilderJson.mock.calls.at(-1)?.[0] as RuleGroupType).rules[0] as
     RuleLeafType;
 
 describe("RuleMultiConcept", () => {
-  it("shows every concept in the rule", () => {
+  it("shows every concept in the rule with a button to remove it", () => {
     renderRule([diabetes, asthma, flu]);
 
-    ["Diabetes", "Asthma", "Flu"].forEach((name) =>
-      expect(screen.getByTitle(name)).toBeInTheDocument(),
-    );
-    expect(screen.getAllByTestId("CancelIcon")).toHaveLength(3);
+    ["Diabetes", "Asthma", "Flu"].forEach((name) => {
+      expect(screen.getByTitle(name)).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: `Remove ${name}` }),
+      ).toBeInTheDocument();
+    });
   });
 
   it("removes a deleted concept and keeps the others in the rule", async () => {
     renderRule([diabetes, asthma, flu]);
 
-    await deleteConcept(1);
+    await deleteConcept("Asthma");
 
     expect(savedConcept().rule.concept).toEqual([diabetes, flu]);
   });
@@ -65,7 +64,7 @@ describe("RuleMultiConcept", () => {
     } as Concept;
     renderRule([diabetesWithAlternatives, asthma]);
 
-    await deleteConcept(1);
+    await deleteConcept("Asthma");
 
     expect(savedConcept().rule.concept).toEqual(diabetes);
   });
