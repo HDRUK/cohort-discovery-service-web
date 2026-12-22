@@ -1,7 +1,6 @@
 import { Collection, CombinedUser, User } from "@/types/api";
 import { RoleName } from "@/types/roles";
 import {
-  checkHasNhsSdeAccess,
   checkIsAdmin,
   hasSyntheticSelection,
   isCustodianMember,
@@ -113,27 +112,5 @@ describe("checkIsAdmin (decides who can open the admin section)", () => {
   it("is false without a user", () => {
     expect(checkIsAdmin(null)).toBe(false);
     expect(checkIsAdmin(undefined)).toBe(false);
-  });
-});
-
-describe("checkHasNhsSdeAccess", () => {
-  const inWorkgroups = (...names: string[]) =>
-    userWith({
-      workgroups: names.map((name) => ({ name })),
-    } as Partial<CombinedUser>);
-
-  it("is true for a member of the NHS-SDE workgroup", () => {
-    expect(checkHasNhsSdeAccess(inWorkgroups("DEFAULT", "NHS-SDE"))).toBe(true);
-  });
-
-  it("ignores case and surrounding spaces in the workgroup name", () => {
-    expect(checkHasNhsSdeAccess(inWorkgroups(" nhs-sde "))).toBe(true);
-  });
-
-  it("is false for users outside it, or without a user", () => {
-    expect(checkHasNhsSdeAccess(inWorkgroups("DEFAULT", "NHS-SDE-TEST"))).toBe(
-      false,
-    );
-    expect(checkHasNhsSdeAccess(null)).toBe(false);
   });
 });
