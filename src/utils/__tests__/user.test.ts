@@ -1,5 +1,7 @@
-import { Collection, CombinedUser } from "@/types/api";
+import { Collection, CombinedUser, User } from "@/types/api";
+import { RoleName } from "@/types/roles";
 import {
+  checkIsAdmin,
   hasSyntheticSelection,
   isCustodianMember,
   isOnlyInDefaultWorkgroup,
@@ -91,5 +93,24 @@ describe("isCustodianMember", () => {
 
   it("is false without a user", () => {
     expect(isCustodianMember(null, "custodian-a")).toBe(false);
+  });
+});
+
+describe("checkIsAdmin (decides who can open the admin section)", () => {
+  const withRoles = (...names: RoleName[]) =>
+    ({ roles: names.map((name) => ({ name })) }) as Pick<User, "roles">;
+
+  it("is true for a user with the admin role among others", () => {
+    expect(checkIsAdmin(withRoles(RoleName.USER, RoleName.ADMIN))).toBe(true);
+  });
+
+  it("is false for a user without the admin role", () => {
+    expect(checkIsAdmin(withRoles(RoleName.USER))).toBe(false);
+    expect(checkIsAdmin(withRoles())).toBe(false);
+  });
+
+  it("is false without a user", () => {
+    expect(checkIsAdmin(null)).toBe(false);
+    expect(checkIsAdmin(undefined)).toBe(false);
   });
 });
