@@ -40,30 +40,35 @@ const useSubmitQuery = () => {
   const { valid } = queryBuilderJson;
 
   const submit = async (): Promise<boolean> => {
-    setIsLoading(true);
-    const res = await submitQuery(
-      queryBuilderJson,
-      queryName ? queryName : null,
-      selectedDatasets,
-    );
+    try {
+      setIsLoading(true);
+      const res = await submitQuery(
+        queryBuilderJson,
+        queryName ? queryName : null,
+        selectedDatasets,
+      );
 
-    if (res.error) {
+      if (res.error) {
+        setIsLoading(false);
+        handleQuerySubmissionError(res.error, notify);
+        return false;
+      }
+
+      const newPid = res.data.query_pid;
+      const openQueries = searchParams.get("open_queries");
+      const arrayOpenQueries = (openQueries ?? "").split(",");
+      arrayOpenQueries.push(newPid);
+      router.push(
+        routes.dashboardQueryResult(
+          newPid,
+          arrayOpenQueries.filter((q) => q) ?? [],
+        ),
+      );
+      return true;
+    } catch (error) {
       setIsLoading(false);
-      handleQuerySubmissionError(res.error, notify);
-      return false;
+      throw error;
     }
-
-    const newPid = res.data.query_pid;
-    const openQueries = searchParams.get("open_queries");
-    const arrayOpenQueries = (openQueries ?? "").split(",");
-    arrayOpenQueries.push(newPid);
-    router.push(
-      routes.dashboardQueryResult(
-        newPid,
-        arrayOpenQueries.filter((q) => q) ?? [],
-      ),
-    );
-    return true;
   };
 
   const disabled =
