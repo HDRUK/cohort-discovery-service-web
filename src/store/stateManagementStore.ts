@@ -13,12 +13,12 @@ export const useStateManagementStore = create<StateManagementStoreState>(
     setIsLoading: (isLoading) =>
       set((state) => ({
         ...state,
-        stateManagement: { ...state, isLoading },
+        isLoading,
       })),
     clearStates: () => {
       set((state) => ({
         ...state,
-        stateManagement: { ...state, isLoading: false },
+        isLoading: false,
       }));
 
       const qb = useQueryBuilderStore.getState();
