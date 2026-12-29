@@ -129,7 +129,11 @@ export const ConceptChip = ({
           variant="outlined"
         />
       </ParentWrapper>
-      <IconButton onClick={onDelete} sx={{ px: 0.5, py: 0 }}>
+      <IconButton
+        aria-label={`Remove ${concept.name}`}
+        onClick={onDelete}
+        sx={{ px: 0.5, py: 0 }}
+      >
         <CancelIcon />
       </IconButton>
       {children}
