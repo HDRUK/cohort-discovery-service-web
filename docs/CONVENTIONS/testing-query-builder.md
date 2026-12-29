@@ -28,6 +28,10 @@ Update the store inside `act()` after rendering. Otherwise the hook has not re-r
 
 Rule components (`Rule`, `RuleMultiConcept`, ...) are rendered inside `CloseGuardProvider` and `MockCohortDiscoveryServiceStore`. The mock store replaces the whole query builder state, and its `setQueryBuilderJson` only validates. Pass a `jest.fn()` as `setQueryBuilderJson` and assert on the query the component writes back.
 
+When a component depends on state that only the real store builds, pass the real store's functions instead: `overrides={{ queryBuilder: useQueryBuilderStore.getInitialState() }}`, then set the query through the real `setQueryBuilderJson` and assert on the stored query. `Guidance.test.tsx` does this, as "Convert to group" is enabled or disabled using the board index that the real `setQueryBuilderJson` rebuilds.
+
+Guidance content is MDX, which Jest can't load, so `Guidance.test.tsx` mocks those files with stand-ins that render the same buttons. A test in that file checks the real MDX files still contain the buttons, labels and conditions the stand-ins copy, so update both together.
+
 ## Pure helpers
 
 Tree helpers in `src/utils/rules.ts` are tested in `src/utils/__tests__/rules.test.ts` with small hand-built trees (`makeLeaf`, `makeGroup`). Validation reasons only reach the root from its direct children: an error inside a group's group stays on that node, so assert on the node itself.
