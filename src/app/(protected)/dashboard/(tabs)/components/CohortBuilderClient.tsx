@@ -40,10 +40,6 @@ const CohortBuilderClient = ({
   const { searchParams } = useSearchParams();
   const urlQueryPid = searchParams.get("query");
 
-  const { setHelpTooltipOpen } = useQueryBuilder((qb) => ({
-    setHelpTooltipOpen: qb.setHelpTooltipOpen,
-  }));
-
   const handleCloseGuidance = () => {
     const maxAgeSeconds = 60 * 60 * 24 * 365;
 
@@ -51,7 +47,6 @@ const CohortBuilderClient = ({
 
     setShowGuidance(false);
     router.refresh();
-    setHelpTooltipOpen(true, 10000);
   };
 
   return (

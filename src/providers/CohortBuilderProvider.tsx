@@ -27,8 +27,6 @@ import {
 } from "@dnd-kit/modifiers";
 
 import DragOverlay from "@/components/DragOverlay";
-import RightClickMenu from "@/components/RightClickMenu/RightClickMenu";
-import useRightClickMenu from "@/hooks/useRightClickMenu";
 import useQueryBuilder from "@/hooks/useQueryBuilder";
 import { RuleNodeType } from "@/types/rules";
 import { DragType, SpacerPosition } from "@/types/dnd";
@@ -70,9 +68,7 @@ type Action = {
 };
 
 type CohortBuilderContextValue = {
-  active: Active | null;
   activeNode: RuleNodeType | null;
-  handleContextMenu: (event: React.MouseEvent<HTMLElement>) => void;
   actions: Action[];
 
   hoveredKey: string | null;
@@ -349,8 +345,6 @@ export const CohortBuilderProvider = ({
     [active, activeNode, boardIndex, cancelConceptDrag, queryBuilderJson, resetDragState, setQueryBuilderJson],
   );
 
-  const { handleContextMenu, ...rightClickMenuMethods } = useRightClickMenu();
-
   const actions = useMemo<Action[]>(
     () => [
       queryBuilderUseDemographicRule
@@ -381,9 +375,7 @@ export const CohortBuilderProvider = ({
 
   const value = useMemo(
     () => ({
-      active,
       activeNode,
-      handleContextMenu,
       actions,
       hoveredKey,
       setHoveredKey,
@@ -394,7 +386,7 @@ export const CohortBuilderProvider = ({
       clearPendingScrollToNodeId: () => setPendingScrollToNodeId(null),
       scrollToNode: (id: string) => setPendingScrollToNodeId(id),
     }),
-    [active, activeNode, handleContextMenu, actions, hoveredKey, registerSortableNode, getSortableNode, createAndScroll, pendingScrollToNodeId],
+    [activeNode, actions, hoveredKey, registerSortableNode, getSortableNode, createAndScroll, pendingScrollToNodeId],
   );
 
   return (
@@ -409,7 +401,6 @@ export const CohortBuilderProvider = ({
         measuring={{ droppable: { strategy: MeasuringStrategy.Always } }}
       >
         {children}
-        <RightClickMenu {...rightClickMenuMethods} actions={actions} />
         <DragOverlay node={activeNode} />
       </DndContext>
     </CohortBuilderContext.Provider>

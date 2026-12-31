@@ -96,11 +96,6 @@ export interface QueryBuilderStoreState {
     height: number | string,
   ) => void;
 
-  hovered: Record<UniqueIdentifier, boolean>;
-  setHovered: (id: UniqueIdentifier, reset?: boolean) => void;
-  helpTooltipOpen: boolean;
-  setHelpTooltipOpen: (open: boolean, durationMs?: number) => void;
-
   selected: Record<UniqueIdentifier, boolean>;
   setSelected: (
     id: UniqueIdentifier | UniqueIdentifier[],
@@ -217,31 +212,6 @@ const state: StateCreator<QueryBuilderStoreState> = (set, get) => ({
         [id]: { width, height },
       },
     })),
-
-  hovered: {},
-  setHovered: async (id: UniqueIdentifier, reset: boolean = false) => {
-    set((state) => ({
-      ...state,
-      hovered: { [id]: !reset },
-    }));
-  },
-
-  helpTooltipOpen: true,
-  setHelpTooltipOpen: (open: boolean, durationMs: number = 0) => {
-    set((state) => ({
-      ...state,
-      helpTooltipOpen: open,
-    }));
-
-    if (open && durationMs > 0) {
-      setTimeout(() => {
-        set((state) => ({
-          ...state,
-          helpTooltipOpen: false,
-        }));
-      }, durationMs);
-    }
-  },
 
   selected: {},
   setSelected: (id, nextValue = true, reset = false) => {
